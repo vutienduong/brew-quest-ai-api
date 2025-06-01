@@ -1,0 +1,134 @@
+=> Booting Puma
+=> Rails 7.1.5.1 application starting in development 
+=> Run `bin/rails server --help` for more startup options
+Puma starting in single mode...
+* Puma version: 6.6.0 ("Return to Forever")
+* Ruby version: ruby 3.3.1 (2024-04-23 revision c56cd86388) [arm64-darwin23]
+*  Min threads: 5
+*  Max threads: 5
+*  Environment: development
+*          PID: 31485
+* Listening on http://127.0.0.1:3001
+* Listening on http://[::1]:3001
+Use Ctrl-C to stop
+Started GET "/api/v1/beers" for ::1 at 2025-06-01 20:25:20 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (1.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Api::V1::BeersController#index as */*
+Completed 401 Unauthorized in 4ms (ActiveRecord: 0.0ms | Allocations: 1176)
+
+
+  
+ActionDispatch::Request::Session::DisabledSessionError (Your application has sessions disabled. To write to the session you must first configure a session store):
+  
+actionpack (7.1.5.1) lib/action_dispatch/request/session.rb:260:in `load_for_write!'
+actionpack (7.1.5.1) lib/action_dispatch/request/session.rb:153:in `[]='
+devise (4.9.4) lib/devise/controllers/store_location.rb:40:in `store_location_for'
+devise (4.9.4) lib/devise/failure_app.rb:256:in `store_location!'
+devise (4.9.4) lib/devise/failure_app.rb:87:in `redirect'
+devise (4.9.4) lib/devise/failure_app.rb:48:in `respond'
+actionpack (7.1.5.1) lib/abstract_controller/base.rb:224:in `process_action'
+actionpack (7.1.5.1) lib/abstract_controller/callbacks.rb:259:in `block in process_action'
+activesupport (7.1.5.1) lib/active_support/callbacks.rb:121:in `block in run_callbacks'
+i18n (1.14.7) lib/i18n.rb:353:in `with_locale'
+devise (4.9.4) lib/devise/failure_app.rb:23:in `block in <class:FailureApp>'
+activesupport (7.1.5.1) lib/active_support/callbacks.rb:130:in `instance_exec'
+activesupport (7.1.5.1) lib/active_support/callbacks.rb:130:in `block in run_callbacks'
+activesupport (7.1.5.1) lib/active_support/callbacks.rb:141:in `run_callbacks'
+actionpack (7.1.5.1) lib/abstract_controller/callbacks.rb:258:in `process_action'
+actionpack (7.1.5.1) lib/abstract_controller/base.rb:160:in `process'
+actionpack (7.1.5.1) lib/action_controller/metal.rb:227:in `dispatch'
+actionpack (7.1.5.1) lib/action_controller/metal.rb:293:in `block in action'
+devise (4.9.4) lib/devise/failure_app.rb:28:in `call'
+devise (4.9.4) lib/devise/delegator.rb:7:in `call'
+warden (1.2.9) lib/warden/manager.rb:143:in `call_failure_app'
+warden (1.2.9) lib/warden/manager.rb:129:in `process_unauthenticated'
+warden (1.2.9) lib/warden/manager.rb:44:in `call'
+rack (3.1.15) lib/rack/etag.rb:29:in `call'
+rack (3.1.15) lib/rack/conditional_get.rb:31:in `call'
+rack (3.1.15) lib/rack/head.rb:15:in `call'
+activerecord (7.1.5.1) lib/active_record/migration.rb:655:in `call'
+actionpack (7.1.5.1) lib/action_dispatch/middleware/callbacks.rb:29:in `block in call'
+activesupport (7.1.5.1) lib/active_support/callbacks.rb:101:in `run_callbacks'
+actionpack (7.1.5.1) lib/action_dispatch/middleware/callbacks.rb:28:in `call'
+actionpack (7.1.5.1) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.5.1) lib/action_dispatch/middleware/actionable_exceptions.rb:16:in `call'
+actionpack (7.1.5.1) lib/action_dispatch/middleware/debug_exceptions.rb:29:in `call'
+actionpack (7.1.5.1) lib/action_dispatch/middleware/show_exceptions.rb:31:in `call'
+railties (7.1.5.1) lib/rails/rack/logger.rb:37:in `call_app'
+railties (7.1.5.1) lib/rails/rack/logger.rb:24:in `block in call'
+activesupport (7.1.5.1) lib/active_support/tagged_logging.rb:139:in `block in tagged'
+activesupport (7.1.5.1) lib/active_support/tagged_logging.rb:39:in `tagged'
+activesupport (7.1.5.1) lib/active_support/tagged_logging.rb:139:in `tagged'
+activesupport (7.1.5.1) lib/active_support/broadcast_logger.rb:241:in `method_missing'
+railties (7.1.5.1) lib/rails/rack/logger.rb:24:in `call'
+actionpack (7.1.5.1) lib/action_dispatch/middleware/remote_ip.rb:92:in `call'
+actionpack (7.1.5.1) lib/action_dispatch/middleware/request_id.rb:28:in `call'
+rack (3.1.15) lib/rack/runtime.rb:24:in `call'
+activesupport (7.1.5.1) lib/active_support/cache/strategy/local_cache_middleware.rb:29:in `call'
+actionpack (7.1.5.1) lib/action_dispatch/middleware/server_timing.rb:59:in `block in call'
+actionpack (7.1.5.1) lib/action_dispatch/middleware/server_timing.rb:24:in `collect_events'
+actionpack (7.1.5.1) lib/action_dispatch/middleware/server_timing.rb:58:in `call'
+actionpack (7.1.5.1) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.5.1) lib/action_dispatch/middleware/static.rb:25:in `call'
+rack (3.1.15) lib/rack/sendfile.rb:114:in `call'
+actionpack (7.1.5.1) lib/action_dispatch/middleware/host_authorization.rb:141:in `call'
+rack-cors (3.0.0) lib/rack/cors.rb:102:in `call'
+railties (7.1.5.1) lib/rails/engine.rb:536:in `call'
+puma (6.6.0) lib/puma/configuration.rb:279:in `call'
+puma (6.6.0) lib/puma/request.rb:99:in `block in handle_request'
+puma (6.6.0) lib/puma/thread_pool.rb:390:in `with_force_shutdown'
+puma (6.6.0) lib/puma/request.rb:98:in `handle_request'
+puma (6.6.0) lib/puma/server.rb:472:in `process_client'
+puma (6.6.0) lib/puma/server.rb:254:in `block in run'
+puma (6.6.0) lib/puma/thread_pool.rb:167:in `block in spawn_thread'
+Started GET "/api/v1/beers" for ::1 at 2025-06-01 20:26:05 +0700
+Processing by Api::V1::BeersController#index as */*
+  [1m[36mBeer Load (0.7ms)[0m  [1m[34mSELECT "beers".* FROM "beers" LIMIT $1 OFFSET $2[0m  [["LIMIT", 20], ["OFFSET", 0]]
+  ↳ app/controllers/api/v1/beers_controller.rb:23:in `map'
+  [1m[36mRating Average (1.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 1]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.7ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 1]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.2ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 2]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 2]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.2ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 3]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 3]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.2ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 4]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 4]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.2ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 5]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 5]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 6]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 6]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 7]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 7]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 8]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 8]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 9]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 9]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 10]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 10]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mBeer Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "beers"[0m
+  ↳ app/controllers/api/v1/beers_controller.rb:27:in `index'
+Completed 200 OK in 103ms (Views: 0.2ms | ActiveRecord: 28.1ms | Allocations: 34998)
+
+
+- Gracefully stopping, waiting for requests to finish
+Exiting
