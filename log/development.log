@@ -4190,3 +4190,345 @@ Processing by Api::V1::RecommendationsController#create as */*
 Completed 200 OK in 60ms (Views: 0.2ms | ActiveRecord: 25.7ms | Allocations: 36065)
 
 
+Started GET "/api/v1/beers?country=Vietnam" for ::1 at 2025-06-05 22:56:42 +0700
+Processing by Api::V1::BeersController#index as */*
+  Parameters: {"country"=>"Vietnam"}
+  [1m[36mBeer Load (0.2ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."country" = $1 LIMIT $2 OFFSET $3[0m  [["country", "Vietnam"], ["LIMIT", 20], ["OFFSET", 0]]
+  ↳ app/controllers/api/v1/beers_controller.rb:23:in `map'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 22]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 22]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 23]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 23]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 24]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 24]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 25]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 25]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 26]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 26]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 27]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 27]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 31]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 31]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 32]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 32]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mBeer Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "beers"[0m
+  ↳ app/controllers/api/v1/beers_controller.rb:27:in `index'
+Completed 200 OK in 32ms (Views: 0.2ms | ActiveRecord: 8.3ms | Allocations: 17773)
+
+
+Started GET "/api/v1/beers?country=Vietnam" for ::1 at 2025-06-05 22:56:49 +0700
+Processing by Api::V1::BeersController#index as */*
+  Parameters: {"country"=>"Vietnam"}
+  [1m[36mBeer Load (0.4ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."country" = $1 LIMIT $2 OFFSET $3[0m  [["country", "Vietnam"], ["LIMIT", 20], ["OFFSET", 0]]
+  ↳ app/controllers/api/v1/beers_controller.rb:23:in `map'
+  [1m[36mRating Average (0.2ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 22]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 22]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 23]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 23]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 24]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 24]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 25]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 25]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 26]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 26]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 27]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 27]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 31]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 31]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 32]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 32]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mBeer Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "beers"[0m
+  ↳ app/controllers/api/v1/beers_controller.rb:27:in `index'
+Completed 200 OK in 13ms (Views: 0.2ms | ActiveRecord: 2.8ms | Allocations: 9216)
+
+
+Started GET "/api/v1/dashboard" for ::1 at 2025-06-05 23:09:31 +0700
+Started GET "/api/v1/recommendations" for ::1 at 2025-06-05 23:09:31 +0700
+Processing by Api::V1::UsersController#dashboard as HTML
+Processing by Api::V1::RecommendationsController#index as HTML
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT $1[0m  [["LIMIT", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:40:in `test_current_user'
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT $1[0m  [["LIMIT", 1]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:68:in `test_current_user'
+  [1m[36mRating Count (1.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:22:in `dashboard'
+  [1m[36mRecommendation Load (0.8ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."user_id" = $1 ORDER BY "recommendations"."generated_at" DESC LIMIT $2[0m  [["user_id", 3], ["LIMIT", 15]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:9:in `map'
+  [1m[36mRecommendation Count (3.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "recommendations" WHERE "recommendations"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:23:in `dashboard'
+  [1m[36mBeer Load (1.2ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."id" IN ($1, $2, $3, $4, $5)[0m  [["id", 26], ["id", 25], ["id", 24], ["id", 23], ["id", 22]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:9:in `map'
+  [1m[36mRating Average (0.6ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 26]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 25]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 24]]
+  [1m[36mChatMessage Count (0.6ms)[0m  [1m[34mSELECT COUNT(*) FROM "chat_messages" WHERE "chat_messages"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  ↳ app/controllers/api/v1/users_controller.rb:24:in `dashboard'
+  [1m[36mCACHE Rating Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 3]]
+  [1m[36mRating Average (0.2ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 23]]
+  ↳ app/controllers/api/v1/users_controller.rb:69:in `calculate_badges'
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mCACHE ChatMessage Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "chat_messages" WHERE "chat_messages"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:75:in `calculate_badges'
+  [1m[36mRating Average (0.5ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 22]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+Completed 200 OK in 43ms (Views: 0.2ms | ActiveRecord: 16.5ms | Allocations: 23696)
+
+
+  [1m[36mRating Count (0.9ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" INNER JOIN "beers" ON "beers"."id" = "ratings"."beer_id" WHERE "ratings"."user_id" = $1 AND "beers"."style" = $2[0m  [["user_id", 3], ["style", "IPA"]]
+  ↳ app/controllers/api/v1/users_controller.rb:80:in `calculate_badges'
+Started GET "/api/v1/recommendations" for ::1 at 2025-06-05 23:09:31 +0700
+  [1m[36mRating Load (0.3ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."user_id" = $1 ORDER BY "ratings"."created_at" DESC LIMIT $2[0m  [["user_id", 3], ["LIMIT", 5]]
+  ↳ app/controllers/api/v1/users_controller.rb:90:in `recent_activity'
+  [1m[36mBeer Load (0.5ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."id" IN ($1, $2, $3, $4, $5)[0m  [["id", 26], ["id", 25], ["id", 27], ["id", 24], ["id", 22]]
+  ↳ app/controllers/api/v1/users_controller.rb:90:in `recent_activity'
+  [1m[36mChatMessage Load (0.3ms)[0m  [1m[34mSELECT "chat_messages".* FROM "chat_messages" WHERE "chat_messages"."user_id" = $1 ORDER BY "chat_messages"."message_timestamp" DESC LIMIT $2[0m  [["user_id", 3], ["LIMIT", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:99:in `recent_activity'
+  [1m[36mRating Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 LIMIT $2[0m  [["user_id", 3], ["LIMIT", 1]]
+  ↳ app/models/user.rb:27:in `taste_profile'
+  [1m[36mRating Average (0.2ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/models/user.rb:31:in `taste_profile'
+  [1m[36mCACHE Rating Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/models/user.rb:32:in `taste_profile'
+  [1m[36mBeer Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "beers"."style" AS "beers_style" FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" WHERE "ratings"."user_id" = $1 GROUP BY "beers"."style"[0m  [["user_id", 3]]
+  ↳ app/models/user.rb:33:in `taste_profile'
+  [1m[36mBeer Minimum (0.4ms)[0m  [1m[34mSELECT MIN("beers"."abv") FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" INNER JOIN "ratings" "ratings_beers" ON "ratings_beers"."beer_id" = "beers"."id" WHERE "ratings"."user_id" = $1 AND "ratings"."rating" BETWEEN $2 AND $3[0m  [["user_id", 3], ["rating", 4], ["rating", 5]]
+  ↳ app/models/user.rb:35:in `taste_profile'
+  [1m[36mBeer Maximum (0.3ms)[0m  [1m[34mSELECT MAX("beers"."abv") FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" INNER JOIN "ratings" "ratings_beers" ON "ratings_beers"."beer_id" = "beers"."id" WHERE "ratings"."user_id" = $1 AND "ratings"."rating" BETWEEN $2 AND $3[0m  [["user_id", 3], ["rating", 4], ["rating", 5]]
+  ↳ app/models/user.rb:36:in `taste_profile'
+Completed 200 OK in 71ms (Views: 0.3ms | ActiveRecord: 32.3ms | Allocations: 39096)
+
+
+Started GET "/api/v1/dashboard" for ::1 at 2025-06-05 23:09:31 +0700
+Processing by Api::V1::RecommendationsController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT $1[0m  [["LIMIT", 1]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:68:in `test_current_user'
+  [1m[36mRecommendation Load (0.2ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."user_id" = $1 ORDER BY "recommendations"."generated_at" DESC LIMIT $2[0m  [["user_id", 3], ["LIMIT", 15]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:9:in `map'
+  [1m[36mBeer Load (0.2ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."id" IN ($1, $2, $3, $4, $5)[0m  [["id", 26], ["id", 25], ["id", 24], ["id", 23], ["id", 22]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:9:in `map'
+  [1m[36mRating Average (0.2ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 26]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Average (0.2ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 25]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 24]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 23]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 22]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+Completed 200 OK in 10ms (Views: 0.2ms | ActiveRecord: 1.4ms | Allocations: 5189)
+
+
+Processing by Api::V1::UsersController#dashboard as HTML
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT $1[0m  [["LIMIT", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:40:in `test_current_user'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:22:in `dashboard'
+  [1m[36mRecommendation Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "recommendations" WHERE "recommendations"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:23:in `dashboard'
+  [1m[36mChatMessage Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "chat_messages" WHERE "chat_messages"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:24:in `dashboard'
+  [1m[36mCACHE Rating Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:69:in `calculate_badges'
+  [1m[36mCACHE ChatMessage Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "chat_messages" WHERE "chat_messages"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:75:in `calculate_badges'
+  [1m[36mRating Count (0.6ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" INNER JOIN "beers" ON "beers"."id" = "ratings"."beer_id" WHERE "ratings"."user_id" = $1 AND "beers"."style" = $2[0m  [["user_id", 3], ["style", "IPA"]]
+  ↳ app/controllers/api/v1/users_controller.rb:80:in `calculate_badges'
+  [1m[36mRating Load (0.1ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."user_id" = $1 ORDER BY "ratings"."created_at" DESC LIMIT $2[0m  [["user_id", 3], ["LIMIT", 5]]
+  ↳ app/controllers/api/v1/users_controller.rb:90:in `recent_activity'
+  [1m[36mBeer Load (0.2ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."id" IN ($1, $2, $3, $4, $5)[0m  [["id", 26], ["id", 25], ["id", 27], ["id", 24], ["id", 22]]
+  ↳ app/controllers/api/v1/users_controller.rb:90:in `recent_activity'
+  [1m[36mChatMessage Load (0.1ms)[0m  [1m[34mSELECT "chat_messages".* FROM "chat_messages" WHERE "chat_messages"."user_id" = $1 ORDER BY "chat_messages"."message_timestamp" DESC LIMIT $2[0m  [["user_id", 3], ["LIMIT", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:99:in `recent_activity'
+  [1m[36mRating Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 LIMIT $2[0m  [["user_id", 3], ["LIMIT", 1]]
+  ↳ app/models/user.rb:27:in `taste_profile'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/models/user.rb:31:in `taste_profile'
+  [1m[36mCACHE Rating Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/models/user.rb:32:in `taste_profile'
+  [1m[36mBeer Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "beers"."style" AS "beers_style" FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" WHERE "ratings"."user_id" = $1 GROUP BY "beers"."style"[0m  [["user_id", 3]]
+  ↳ app/models/user.rb:33:in `taste_profile'
+  [1m[36mBeer Minimum (0.3ms)[0m  [1m[34mSELECT MIN("beers"."abv") FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" INNER JOIN "ratings" "ratings_beers" ON "ratings_beers"."beer_id" = "beers"."id" WHERE "ratings"."user_id" = $1 AND "ratings"."rating" BETWEEN $2 AND $3[0m  [["user_id", 3], ["rating", 4], ["rating", 5]]
+  ↳ app/models/user.rb:35:in `taste_profile'
+  [1m[36mBeer Maximum (0.3ms)[0m  [1m[34mSELECT MAX("beers"."abv") FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" INNER JOIN "ratings" "ratings_beers" ON "ratings_beers"."beer_id" = "beers"."id" WHERE "ratings"."user_id" = $1 AND "ratings"."rating" BETWEEN $2 AND $3[0m  [["user_id", 3], ["rating", 4], ["rating", 5]]
+  ↳ app/models/user.rb:36:in `taste_profile'
+Completed 200 OK in 12ms (Views: 0.3ms | ActiveRecord: 2.9ms | Allocations: 9222)
+
+
+Started GET "/api/v1/beers?country=Vietnam" for ::1 at 2025-06-05 23:09:34 +0700
+Processing by Api::V1::BeersController#index as HTML
+  Parameters: {"country"=>"Vietnam"}
+  [1m[36mBeer Load (0.2ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."country" = $1 LIMIT $2 OFFSET $3[0m  [["country", "Vietnam"], ["LIMIT", 20], ["OFFSET", 0]]
+  ↳ app/controllers/api/v1/beers_controller.rb:23:in `map'
+  [1m[36mRating Average (0.2ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 22]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (1.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 22]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 23]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 23]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 24]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 24]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (5.7ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 25]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 25]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 26]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 26]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 27]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 27]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 31]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 31]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 32]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 32]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mBeer Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "beers"[0m
+  ↳ app/controllers/api/v1/beers_controller.rb:27:in `index'
+Completed 200 OK in 25ms (Views: 0.2ms | ActiveRecord: 9.6ms | Allocations: 9218)
+
+
+Started GET "/api/v1/beers?country=Vietnam" for ::1 at 2025-06-05 23:09:34 +0700
+Processing by Api::V1::BeersController#index as HTML
+  Parameters: {"country"=>"Vietnam"}
+  [1m[36mBeer Load (0.2ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."country" = $1 LIMIT $2 OFFSET $3[0m  [["country", "Vietnam"], ["LIMIT", 20], ["OFFSET", 0]]
+  ↳ app/controllers/api/v1/beers_controller.rb:23:in `map'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 22]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 22]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 23]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 23]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 24]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 24]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.3ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 25]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 25]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 26]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 26]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 27]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 27]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 31]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (5.6ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 31]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 32]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 32]]
+  ↳ app/controllers/api/v1/beers_controller.rb:55:in `beer_json'
+  [1m[36mBeer Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "beers"[0m
+  ↳ app/controllers/api/v1/beers_controller.rb:27:in `index'
+Completed 200 OK in 19ms (Views: 0.1ms | ActiveRecord: 8.1ms | Allocations: 9214)
+
+
+Started GET "/api/v1/dashboard" for ::1 at 2025-06-05 23:09:54 +0700
+Started GET "/api/v1/recommendations" for ::1 at 2025-06-05 23:09:54 +0700
+Processing by Api::V1::UsersController#dashboard as HTML
+Processing by Api::V1::RecommendationsController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT $1[0m  [["LIMIT", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:40:in `test_current_user'
+  [1m[36mUser Load (1.1ms)[0m  [1m[34mSELECT "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT $1[0m  [["LIMIT", 1]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:68:in `test_current_user'
+  [1m[36mRating Count (0.8ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:22:in `dashboard'
+  [1m[36mRecommendation Load (10.0ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."user_id" = $1 ORDER BY "recommendations"."generated_at" DESC LIMIT $2[0m  [["user_id", 3], ["LIMIT", 15]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:9:in `map'
+  [1m[36mRecommendation Count (0.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "recommendations" WHERE "recommendations"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:23:in `dashboard'
+  [1m[36mBeer Load (0.8ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."id" IN ($1, $2, $3, $4, $5)[0m  [["id", 26], ["id", 25], ["id", 24], ["id", 23], ["id", 22]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:9:in `map'
+  [1m[36mChatMessage Count (0.9ms)[0m  [1m[34mSELECT COUNT(*) FROM "chat_messages" WHERE "chat_messages"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:24:in `dashboard'
+  [1m[36mCACHE Rating Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:69:in `calculate_badges'
+  [1m[36mRating Average (1.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 26]]
+  [1m[36mCACHE ChatMessage Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "chat_messages" WHERE "chat_messages"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  ↳ app/controllers/api/v1/users_controller.rb:75:in `calculate_badges'
+  [1m[36mRating Average (1.4ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 25]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (1.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" INNER JOIN "beers" ON "beers"."id" = "ratings"."beer_id" WHERE "ratings"."user_id" = $1 AND "beers"."style" = $2[0m  [["user_id", 3], ["style", "IPA"]]
+  ↳ app/controllers/api/v1/users_controller.rb:80:in `calculate_badges'
+  [1m[36mRating Average (0.5ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 24]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Load (0.7ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."user_id" = $1 ORDER BY "ratings"."created_at" DESC LIMIT $2[0m  [["user_id", 3], ["LIMIT", 5]]
+  ↳ app/controllers/api/v1/users_controller.rb:90:in `recent_activity'
+  [1m[36mRating Average (0.3ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 23]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mBeer Load (0.5ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."id" IN ($1, $2, $3, $4, $5)[0m  [["id", 26], ["id", 25], ["id", 27], ["id", 24], ["id", 22]]
+  ↳ app/controllers/api/v1/users_controller.rb:90:in `recent_activity'
+  [1m[36mRating Average (0.8ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 22]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+Completed 200 OK in 31ms (Views: 0.2ms | ActiveRecord: 15.9ms | Allocations: 10199)
+
+
+  [1m[36mChatMessage Load (1.0ms)[0m  [1m[34mSELECT "chat_messages".* FROM "chat_messages" WHERE "chat_messages"."user_id" = $1 ORDER BY "chat_messages"."message_timestamp" DESC LIMIT $2[0m  [["user_id", 3], ["LIMIT", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:99:in `recent_activity'
+  [1m[36mRating Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 LIMIT $2[0m  [["user_id", 3], ["LIMIT", 1]]
+  ↳ app/models/user.rb:27:in `taste_profile'
+  [1m[36mRating Average (0.3ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/models/user.rb:31:in `taste_profile'
+  [1m[36mCACHE Rating Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/models/user.rb:32:in `taste_profile'
+  [1m[36mBeer Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "beers"."style" AS "beers_style" FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" WHERE "ratings"."user_id" = $1 GROUP BY "beers"."style"[0m  [["user_id", 3]]
+  ↳ app/models/user.rb:33:in `taste_profile'
+  [1m[36mBeer Minimum (0.8ms)[0m  [1m[34mSELECT MIN("beers"."abv") FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" INNER JOIN "ratings" "ratings_beers" ON "ratings_beers"."beer_id" = "beers"."id" WHERE "ratings"."user_id" = $1 AND "ratings"."rating" BETWEEN $2 AND $3[0m  [["user_id", 3], ["rating", 4], ["rating", 5]]
+  ↳ app/models/user.rb:35:in `taste_profile'
+  [1m[36mBeer Maximum (0.5ms)[0m  [1m[34mSELECT MAX("beers"."abv") FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" INNER JOIN "ratings" "ratings_beers" ON "ratings_beers"."beer_id" = "beers"."id" WHERE "ratings"."user_id" = $1 AND "ratings"."rating" BETWEEN $2 AND $3[0m  [["user_id", 3], ["rating", 4], ["rating", 5]]
+  ↳ app/models/user.rb:36:in `taste_profile'
+Completed 200 OK in 58ms (Views: 0.2ms | ActiveRecord: 8.1ms | Allocations: 14571)
+
+

@@ -50,6 +50,7 @@ class Api::V1::BeersController < ApplicationController
       flavor_notes: beer.flavor_notes,
       image_url: beer.image_url,
       country: beer.country,
+      food_pairing: beer.food_pairing,
       average_rating: beer.average_rating,
       ratings_count: beer.ratings.count,
       vietnamese: beer.vietnamese?
