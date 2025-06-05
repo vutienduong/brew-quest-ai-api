@@ -4095,3 +4095,35 @@ Processing by Api::V1::ChatMessagesController#create as */*
 Completed 200 OK in 8ms (Views: 0.2ms | ActiveRecord: 2.8ms | Allocations: 3857)
 
 
+Started POST "/api/v1/chat_messages" for ::1 at 2025-06-05 22:52:48 +0700
+Processing by Api::V1::ChatMessagesController#create as */*
+  Parameters: {"message"=>"Pasteur Street có bia gì ngon?", "chat_message"=>{}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT $1[0m  [["LIMIT", 1]]
+  ↳ app/controllers/api/v1/chat_messages_controller.rb:44:in `test_current_user'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/api/v1/chat_messages_controller.rb:24:in `create'
+  [1m[36mChatMessage Create (1.3ms)[0m  [1m[32mINSERT INTO "chat_messages" ("user_id", "content", "ai_response", "message_timestamp", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 3], ["content", "Pasteur Street có bia gì ngon?"], ["ai_response", "Pasteur Street Brewing là một trong những nhà máy bia craft hàng đầu Việt Nam! Họ nổi tiếng với Jasmine IPA và Coconut Porter. Cả hai đều tuyệt vời với đồ ăn Việt Nam. Bạn đã thử loại nào chưa?"], ["message_timestamp", "2025-06-05 15:52:48.112956"], ["created_at", "2025-06-05 15:52:48.114995"], ["updated_at", "2025-06-05 15:52:48.114995"]]
+  ↳ app/controllers/api/v1/chat_messages_controller.rb:24:in `create'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/api/v1/chat_messages_controller.rb:24:in `create'
+  [1m[36mUser Update All (0.3ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 10], ["id", 3]]
+  ↳ app/models/user.rb:43:in `add_points'
+Completed 200 OK in 19ms (Views: 0.1ms | ActiveRecord: 9.9ms | Allocations: 12048)
+
+
+Started POST "/api/v1/chat_messages" for ::1 at 2025-06-05 22:52:55 +0700
+Processing by Api::V1::ChatMessagesController#create as */*
+  Parameters: {"message"=>"Bia nào uống với phở ngon nhất?", "chat_message"=>{}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT $1[0m  [["LIMIT", 1]]
+  ↳ app/controllers/api/v1/chat_messages_controller.rb:44:in `test_current_user'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/api/v1/chat_messages_controller.rb:24:in `create'
+  [1m[36mChatMessage Create (0.9ms)[0m  [1m[32mINSERT INTO "chat_messages" ("user_id", "content", "ai_response", "message_timestamp", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 3], ["content", "Bia nào uống với phở ngon nhất?"], ["ai_response", "Với phở, tôi khuyên bạn nên chọn bia nhẹ như Pale Ale hoặc Lager. Furbrew Pale Ale hoặc một lager Việt Nam nhẹ sẽ không át đi hương vị tinh tế của nước dùng phở!"], ["message_timestamp", "2025-06-05 15:52:55.187357"], ["created_at", "2025-06-05 15:52:55.187807"], ["updated_at", "2025-06-05 15:52:55.187807"]]
+  ↳ app/controllers/api/v1/chat_messages_controller.rb:24:in `create'
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/api/v1/chat_messages_controller.rb:24:in `create'
+  [1m[36mUser Update All (0.4ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 10], ["id", 3]]
+  ↳ app/models/user.rb:43:in `add_points'
+Completed 200 OK in 6ms (Views: 0.1ms | ActiveRecord: 2.4ms | Allocations: 2884)
+
+

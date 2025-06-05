@@ -16,8 +16,9 @@ class Api::V1::ChatMessagesController < ApplicationController
       return render_error("Message cannot be empty")
     end
 
-    # Generate mock AI response (replace with OpenAI when API key is available)
-    ai_response = generate_mock_response(user_message)
+    # Generate AI response using enhanced Vietnamese context
+    ai_service = AiService.new
+    ai_response = ai_service.generate_chat_response(user_message, test_current_user)
 
     # Save chat message
     chat_message = test_current_user.chat_messages.create!(
