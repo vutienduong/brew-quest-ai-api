@@ -4127,3 +4127,66 @@ Processing by Api::V1::ChatMessagesController#create as */*
 Completed 200 OK in 6ms (Views: 0.1ms | ActiveRecord: 2.4ms | Allocations: 2884)
 
 
+Started POST "/api/v1/recommendations" for ::1 at 2025-06-05 22:53:51 +0700
+Processing by Api::V1::RecommendationsController#create as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT $1[0m  [["LIMIT", 1]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:68:in `test_current_user'
+  [1m[36mBeer Load (0.6ms)[0m  [1m[34mSELECT "beers".* FROM "beers" LIMIT $1[0m  [["LIMIT", 5]]
+  ↳ app/services/ai_service.rb:204:in `map'
+  [1m[36mRecommendation Load (0.2ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:19:in `create'
+  [1m[36mBeer Load (0.1ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."id" = $1 LIMIT $2[0m  [["id", 22], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:24:in `block in create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/api/v1/recommendations_controller.rb:27:in `block in create'
+  [1m[36mRecommendation Create (2.4ms)[0m  [1m[32mINSERT INTO "recommendations" ("user_id", "beer_id", "ai_score", "reason", "generated_at", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["user_id", 3], ["beer_id", 22], ["ai_score", "0.8"], ["reason", "Tuyệt vời với bánh mì - vị đắng cân bằng với thịt nướng"], ["generated_at", "2025-06-05 15:53:51.713386"], ["created_at", "2025-06-05 15:53:51.716180"], ["updated_at", "2025-06-05 15:53:51.716180"]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:27:in `block in create'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/api/v1/recommendations_controller.rb:27:in `block in create'
+  [1m[36mBeer Load (0.2ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."id" = $1 LIMIT $2[0m  [["id", 23], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:24:in `block in create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/api/v1/recommendations_controller.rb:27:in `block in create'
+  [1m[36mRecommendation Create (0.9ms)[0m  [1m[32mINSERT INTO "recommendations" ("user_id", "beer_id", "ai_score", "reason", "generated_at", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["user_id", 3], ["beer_id", 23], ["ai_score", "0.83"], ["reason", "Một lựa chọn tuyệt vời cho khí hậu nhiệt đới Việt Nam"], ["generated_at", "2025-06-05 15:53:51.720612"], ["created_at", "2025-06-05 15:53:51.720843"], ["updated_at", "2025-06-05 15:53:51.720843"]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:27:in `block in create'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/api/v1/recommendations_controller.rb:27:in `block in create'
+  [1m[36mBeer Load (0.1ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."id" = $1 LIMIT $2[0m  [["id", 24], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:24:in `block in create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/api/v1/recommendations_controller.rb:27:in `block in create'
+  [1m[36mRecommendation Create (0.7ms)[0m  [1m[32mINSERT INTO "recommendations" ("user_id", "beer_id", "ai_score", "reason", "generated_at", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["user_id", 3], ["beer_id", 24], ["ai_score", "0.75"], ["reason", "Một lựa chọn tuyệt vời cho khí hậu nhiệt đới Việt Nam"], ["generated_at", "2025-06-05 15:53:51.723414"], ["created_at", "2025-06-05 15:53:51.723849"], ["updated_at", "2025-06-05 15:53:51.723849"]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:27:in `block in create'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/api/v1/recommendations_controller.rb:27:in `block in create'
+  [1m[36mBeer Load (0.1ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."id" = $1 LIMIT $2[0m  [["id", 25], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:24:in `block in create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/api/v1/recommendations_controller.rb:27:in `block in create'
+  [1m[36mRecommendation Create (0.7ms)[0m  [1m[32mINSERT INTO "recommendations" ("user_id", "beer_id", "ai_score", "reason", "generated_at", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["user_id", 3], ["beer_id", 25], ["ai_score", "0.83"], ["reason", "Tuyệt vời với bánh mì - vị đắng cân bằng với thịt nướng"], ["generated_at", "2025-06-05 15:53:51.726158"], ["created_at", "2025-06-05 15:53:51.726417"], ["updated_at", "2025-06-05 15:53:51.726417"]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:27:in `block in create'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/api/v1/recommendations_controller.rb:27:in `block in create'
+  [1m[36mBeer Load (0.1ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."id" = $1 LIMIT $2[0m  [["id", 26], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:24:in `block in create'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/api/v1/recommendations_controller.rb:27:in `block in create'
+  [1m[36mRecommendation Create (0.8ms)[0m  [1m[32mINSERT INTO "recommendations" ("user_id", "beer_id", "ai_score", "reason", "generated_at", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["user_id", 3], ["beer_id", 26], ["ai_score", "0.73"], ["reason", "Tuyệt vời với bánh mì - vị đắng cân bằng với thịt nướng"], ["generated_at", "2025-06-05 15:53:51.728919"], ["created_at", "2025-06-05 15:53:51.729240"], ["updated_at", "2025-06-05 15:53:51.729240"]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:27:in `block in create'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/api/v1/recommendations_controller.rb:27:in `block in create'
+  [1m[36mUser Update All (0.2ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 25], ["id", 3]]
+  ↳ app/models/user.rb:43:in `add_points'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 22]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 23]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 24]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 25]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 26]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+Completed 200 OK in 60ms (Views: 0.2ms | ActiveRecord: 25.7ms | Allocations: 36065)
+
+
