@@ -35,6 +35,7 @@ class AiService
     })
 
     if response.success?
+      # puts "Response: #{response.parsed_response}"
       parse_recommendation_response(response.parsed_response)
     else
       mock_recommendations(user, count)

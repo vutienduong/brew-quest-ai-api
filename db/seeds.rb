@@ -99,49 +99,154 @@ furbrew_beers = [
   }
 ]
 
-puts "Creating international beers popular in Vietnam..."
+puts "Creating international beers..."
 
-# International beers popular in Vietnam
+# International craft beers from around the world
 international_beers = [
+  # Belgium
   {
     name: "Orval Trappist Ale",
     brewery: "Orval Abbey",
     style: "Belgian Tripel",
     abv: 6.2,
-    description: "Classic Belgian Trappist ale with complex wild yeast character. Available at premium bars in Ho Chi Minh City.",
+    description: "Classic Belgian Trappist ale with complex wild yeast character. One of the most respected beers in the world.",
     flavor_notes: "Funky yeast, orange peel, spicy",
     country: "Belgium",
     image_url: "orval.jpg",
-    food_pairing: "Available at Chill Skybar, Saigon"
+    food_pairing: "Cheese, roasted meats"
   },
+  {
+    name: "Duvel",
+    brewery: "Duvel Moortgat Brewery",
+    style: "Belgian Strong Ale",
+    abv: 8.5,
+    description: "Golden Belgian ale with a distinctive hop character and spicy yeast notes.",
+    flavor_notes: "Spicy, fruity, golden malt",
+    country: "Belgium",
+    image_url: "duvel.jpg",
+    food_pairing: "Mussels, Belgian fries"
+  },
+  
+  # Germany
+  {
+    name: "Augustiner Lagerbier Hell",
+    brewery: "Augustiner Bräu",
+    style: "Helles Lager",
+    abv: 5.2,
+    description: "Munich's oldest brewery crafting pristine Bavarian lager since 1328.",
+    flavor_notes: "Clean, bready, noble hops",
+    country: "Germany",
+    image_url: "augustiner.jpg",
+    food_pairing: "Bratwurst, pretzels"
+  },
+  {
+    name: "Weihenstephaner Hefe Weissbier",
+    brewery: "Weihenstephaner",
+    style: "Hefeweizen",
+    abv: 5.4,
+    description: "From the world's oldest brewery, a classic Bavarian wheat beer.",
+    flavor_notes: "Banana, clove, wheat",
+    country: "Germany",
+    image_url: "weihenstephaner.jpg",
+    food_pairing: "Weisswurst, soft cheese"
+  },
+  
+  # Czech Republic
   {
     name: "Pilsner Urquell",
     brewery: "Pilsner Urquell Brewery",
     style: "Pilsner",
     abv: 4.4,
-    description: "Original Czech pilsner, widely available in Vietnam. Clean and crisp, perfect for tropical climate.",
+    description: "The original pilsner, created in 1842. Clean, crisp, and perfectly balanced.",
     flavor_notes: "Saaz hops, crisp, clean finish",
     country: "Czech Republic",
     image_url: "pilsner_urquell.jpg",
-    food_pairing: "Widely available in Vietnamese bars"
+    food_pairing: "Goulash, roasted pork"
   },
+  
+  # Ireland
   {
     name: "Guinness Draught",
     brewery: "Guinness",
     style: "Stout",
     abv: 4.2,
-    description: "Iconic Irish stout, popular in Vietnam's expat community. Creamy texture and coffee notes.",
+    description: "Iconic Irish stout with a creamy texture and roasted barley character.",
     flavor_notes: "Coffee, cream, roasted barley",
     country: "Ireland", 
     image_url: "guinness.jpg",
-    food_pairing: "Available at Irish pubs in Vietnam"
+    food_pairing: "Oysters, chocolate desserts"
   },
+  
+  # United States
+  {
+    name: "Russian River Pliny the Elder",
+    brewery: "Russian River Brewing",
+    style: "Double IPA",
+    abv: 8.0,
+    description: "Legendary California Double IPA, widely considered one of the best IPAs in the world.",
+    flavor_notes: "Intense hops, citrus, pine",
+    country: "United States",
+    image_url: "pliny_elder.jpg",
+    food_pairing: "Spicy food, strong cheese"
+  },
+  {
+    name: "Founders Kentucky Breakfast Stout",
+    brewery: "Founders Brewing",
+    style: "Imperial Stout",
+    abv: 11.2,
+    description: "Bourbon barrel-aged stout with coffee and chocolate. A masterpiece of American brewing.",
+    flavor_notes: "Bourbon, coffee, chocolate",
+    country: "United States",
+    image_url: "kbs.jpg",
+    food_pairing: "Dark chocolate, vanilla ice cream"
+  },
+  
+  # Japan
+  {
+    name: "Hitachino Nest White Ale",
+    brewery: "Kiuchi Brewery",
+    style: "Witbier",
+    abv: 5.5,
+    description: "Japanese interpretation of Belgian witbier with coriander and orange peel.",
+    flavor_notes: "Orange, coriander, smooth wheat",
+    country: "Japan",
+    image_url: "hitachino.jpg",
+    food_pairing: "Sushi, tempura"
+  },
+  
+  # Australia
+  {
+    name: "Little Creatures Pale Ale",
+    brewery: "Little Creatures",
+    style: "Pale Ale",
+    abv: 5.2,
+    description: "Iconic Australian pale ale with bright hop character and citrus notes.",
+    flavor_notes: "Citrus hops, caramel malt",
+    country: "Australia",
+    image_url: "little_creatures.jpg",
+    food_pairing: "Grilled prawns, meat pies"
+  },
+  
+  # United Kingdom
+  {
+    name: "Fuller's London Pride",
+    brewery: "Fuller's Brewery",
+    style: "Best Bitter",
+    abv: 4.1,
+    description: "Classic English bitter with balanced malt and hop character.",
+    flavor_notes: "Biscuit malt, English hops",
+    country: "United Kingdom",
+    image_url: "london_pride.jpg",
+    food_pairing: "Fish and chips, roast beef"
+  },
+  
+  # Additional Vietnamese beers
   {
     name: "East West IPA",
     brewery: "East West Brewing",
     style: "IPA",
     abv: 6.5,
-    description: "Vietnamese craft brewery collaboration bringing American IPA style to Vietnam with local ingredients.",
+    description: "Vietnamese craft brewery bringing American IPA style to Vietnam with local ingredients.",
     flavor_notes: "Citrus hops, tropical fruits, medium bitterness",
     country: "Vietnam",
     image_url: "east_west_ipa.jpg",
@@ -152,7 +257,7 @@ international_beers = [
     brewery: "Highland Beverage",
     style: "Lager",
     abv: 4.8,
-    description: "Premium Vietnamese lager, lighter alternative to local craft beers. Refreshing in hot weather.",
+    description: "Premium Vietnamese lager, lighter alternative to local craft beers.",
     flavor_notes: "Clean, crisp, light malt",
     country: "Vietnam",
     image_url: "highland_lager.jpg",
