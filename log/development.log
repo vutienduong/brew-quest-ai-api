@@ -3262,3 +3262,836 @@ Processing by Api::V1::BeersController#index as HTML
 Completed 200 OK in 17ms (Views: 0.2ms | ActiveRecord: 3.5ms | Allocations: 11225)
 
 
+  [1m[35m (0.7ms)[0m  [1m[35mCREATE DATABASE "backend_development" ENCODING = 'unicode'[0m
+  [1m[35m (0.8ms)[0m  [1m[35mCREATE DATABASE "backend_test" ENCODING = 'unicode'[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.9ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[35mSQL (1.5ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "beers" CASCADE[0m
+  [1m[35m (10.7ms)[0m  [1m[35mCREATE TABLE "beers" ("id" bigserial primary key, "name" character varying, "brewery" character varying, "style" character varying, "abv" decimal, "description" text, "flavor_notes" json, "image_url" character varying, "country" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "chat_messages" CASCADE[0m
+  [1m[35m (5.4ms)[0m  [1m[35mCREATE TABLE "chat_messages" ("id" bigserial primary key, "user_id" bigint NOT NULL, "content" text, "ai_response" text, "message_timestamp" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (1.1ms)[0m  [1m[35mCREATE INDEX "index_chat_messages_on_user_id" ON "chat_messages" ("user_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "forum_posts" CASCADE[0m
+  [1m[35m (6.2ms)[0m  [1m[35mCREATE TABLE "forum_posts" ("id" bigserial primary key, "user_id" bigint NOT NULL, "title" character varying, "content" text, "category" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (1.6ms)[0m  [1m[35mCREATE INDEX "index_forum_posts_on_user_id" ON "forum_posts" ("user_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "ratings" CASCADE[0m
+  [1m[35m (3.9ms)[0m  [1m[35mCREATE TABLE "ratings" ("id" bigserial primary key, "user_id" bigint NOT NULL, "beer_id" bigint NOT NULL, "rating" integer, "notes" text, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (2.1ms)[0m  [1m[35mCREATE INDEX "index_ratings_on_beer_id" ON "ratings" ("beer_id")[0m
+  [1m[35m (1.6ms)[0m  [1m[35mCREATE INDEX "index_ratings_on_user_id" ON "ratings" ("user_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "recommendations" CASCADE[0m
+  [1m[35m (3.3ms)[0m  [1m[35mCREATE TABLE "recommendations" ("id" bigserial primary key, "user_id" bigint NOT NULL, "beer_id" bigint NOT NULL, "ai_score" decimal, "reason" text, "generated_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (1.0ms)[0m  [1m[35mCREATE INDEX "index_recommendations_on_beer_id" ON "recommendations" ("beer_id")[0m
+  [1m[35m (1.3ms)[0m  [1m[35mCREATE INDEX "index_recommendations_on_user_id" ON "recommendations" ("user_id")[0m
+  [1m[35m (6.8ms)[0m  [1m[35mDROP TABLE IF EXISTS "users" CASCADE[0m
+  [1m[35m (5.5ms)[0m  [1m[35mCREATE TABLE "users" ("id" bigserial primary key, "email" character varying DEFAULT '' NOT NULL, "encrypted_password" character varying DEFAULT '' NOT NULL, "reset_password_token" character varying, "reset_password_sent_at" timestamp(6), "remember_created_at" timestamp(6), "username" character varying, "preferences" json, "location" character varying, "points" integer, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (1.9ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email")[0m
+  [1m[35m (1.6ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_reset_password_token" ON "users" ("reset_password_token")[0m
+  [1m[35m (3.1ms)[0m  [1m[35mALTER TABLE "chat_messages" ADD CONSTRAINT "fk_rails_918ef7acc4"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+[0m
+  [1m[35m (3.7ms)[0m  [1m[35mALTER TABLE "forum_posts" ADD CONSTRAINT "fk_rails_c76798dc77"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+[0m
+  [1m[35m (1.8ms)[0m  [1m[35mALTER TABLE "ratings" ADD CONSTRAINT "fk_rails_baba194c74"
+FOREIGN KEY ("beer_id")
+  REFERENCES "beers" ("id")
+[0m
+  [1m[35m (1.1ms)[0m  [1m[35mALTER TABLE "ratings" ADD CONSTRAINT "fk_rails_a7dfeb9f5f"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+[0m
+  [1m[35m (3.7ms)[0m  [1m[35mALTER TABLE "recommendations" ADD CONSTRAINT "fk_rails_644e642aee"
+FOREIGN KEY ("beer_id")
+  REFERENCES "beers" ("id")
+[0m
+  [1m[35m (1.6ms)[0m  [1m[35mALTER TABLE "recommendations" ADD CONSTRAINT "fk_rails_e696723f80"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[35m (0.5ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20250601070627)[0m
+  [1m[35m (0.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES
+(20250601070621),
+(20250601070611),
+(20250601070605),
+(20250601070559),
+(20250601070552);[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::InternalMetadata Create (0.6ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '2300c75e7ea7224c7461fb9592572b5623c191d4', '2025-06-05 15:40:36.331569', '2025-06-05 15:40:36.331573') RETURNING "key"[0m
+  [1m[35mSQL (1.6ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql"[0m
+  [1m[35m (0.2ms)[0m  [1m[35mDROP TABLE IF EXISTS "beers" CASCADE[0m
+  [1m[35m (20.3ms)[0m  [1m[35mCREATE TABLE "beers" ("id" bigserial primary key, "name" character varying, "brewery" character varying, "style" character varying, "abv" decimal, "description" text, "flavor_notes" json, "image_url" character varying, "country" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (0.4ms)[0m  [1m[35mDROP TABLE IF EXISTS "chat_messages" CASCADE[0m
+  [1m[35m (2.4ms)[0m  [1m[35mCREATE TABLE "chat_messages" ("id" bigserial primary key, "user_id" bigint NOT NULL, "content" text, "ai_response" text, "message_timestamp" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (1.2ms)[0m  [1m[35mCREATE INDEX "index_chat_messages_on_user_id" ON "chat_messages" ("user_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "forum_posts" CASCADE[0m
+  [1m[35m (2.1ms)[0m  [1m[35mCREATE TABLE "forum_posts" ("id" bigserial primary key, "user_id" bigint NOT NULL, "title" character varying, "content" text, "category" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (0.7ms)[0m  [1m[35mCREATE INDEX "index_forum_posts_on_user_id" ON "forum_posts" ("user_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "ratings" CASCADE[0m
+  [1m[35m (2.1ms)[0m  [1m[35mCREATE TABLE "ratings" ("id" bigserial primary key, "user_id" bigint NOT NULL, "beer_id" bigint NOT NULL, "rating" integer, "notes" text, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (0.7ms)[0m  [1m[35mCREATE INDEX "index_ratings_on_beer_id" ON "ratings" ("beer_id")[0m
+  [1m[35m (0.8ms)[0m  [1m[35mCREATE INDEX "index_ratings_on_user_id" ON "ratings" ("user_id")[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "recommendations" CASCADE[0m
+  [1m[35m (5.8ms)[0m  [1m[35mCREATE TABLE "recommendations" ("id" bigserial primary key, "user_id" bigint NOT NULL, "beer_id" bigint NOT NULL, "ai_score" decimal, "reason" text, "generated_at" timestamp(6), "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (0.8ms)[0m  [1m[35mCREATE INDEX "index_recommendations_on_beer_id" ON "recommendations" ("beer_id")[0m
+  [1m[35m (0.7ms)[0m  [1m[35mCREATE INDEX "index_recommendations_on_user_id" ON "recommendations" ("user_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "users" CASCADE[0m
+  [1m[35m (5.4ms)[0m  [1m[35mCREATE TABLE "users" ("id" bigserial primary key, "email" character varying DEFAULT '' NOT NULL, "encrypted_password" character varying DEFAULT '' NOT NULL, "reset_password_token" character varying, "reset_password_sent_at" timestamp(6), "remember_created_at" timestamp(6), "username" character varying, "preferences" json, "location" character varying, "points" integer, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (0.9ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email")[0m
+  [1m[35m (0.6ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_reset_password_token" ON "users" ("reset_password_token")[0m
+  [1m[35m (10.9ms)[0m  [1m[35mALTER TABLE "chat_messages" ADD CONSTRAINT "fk_rails_918ef7acc4"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+[0m
+  [1m[35m (2.8ms)[0m  [1m[35mALTER TABLE "forum_posts" ADD CONSTRAINT "fk_rails_c76798dc77"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+[0m
+  [1m[35m (2.1ms)[0m  [1m[35mALTER TABLE "ratings" ADD CONSTRAINT "fk_rails_baba194c74"
+FOREIGN KEY ("beer_id")
+  REFERENCES "beers" ("id")
+[0m
+  [1m[35m (1.1ms)[0m  [1m[35mALTER TABLE "ratings" ADD CONSTRAINT "fk_rails_a7dfeb9f5f"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+[0m
+  [1m[35m (1.3ms)[0m  [1m[35mALTER TABLE "recommendations" ADD CONSTRAINT "fk_rails_644e642aee"
+FOREIGN KEY ("beer_id")
+  REFERENCES "beers" ("id")
+[0m
+  [1m[35m (1.1ms)[0m  [1m[35mALTER TABLE "recommendations" ADD CONSTRAINT "fk_rails_e696723f80"
+FOREIGN KEY ("user_id")
+  REFERENCES "users" ("id")
+[0m
+  [1m[35m (5.0ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[35m (1.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20250601070627)[0m
+  [1m[35m (0.4ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES
+(20250601070621),
+(20250601070611),
+(20250601070605),
+(20250601070559),
+(20250601070552);[0m
+  [1m[35m (3.3ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[36mActiveRecord::InternalMetadata Load (2.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (1.0ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-06-05 15:40:36.498799', '2025-06-05 15:40:36.498803') RETURNING "key"[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Update (0.5ms)[0m  [1m[33mUPDATE "ar_internal_metadata" SET "value" = 'test', "updated_at" = '2025-06-05 15:40:36.501437' WHERE "ar_internal_metadata"."key" = 'environment'[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::InternalMetadata Create (0.4ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '2300c75e7ea7224c7461fb9592572b5623c191d4', '2025-06-05 15:40:36.503006', '2025-06-05 15:40:36.503007') RETURNING "key"[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mBeer Load (1.2ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 AND "beers"."brewery" = $2 LIMIT $3[0m  [["name", "Jasmine IPA"], ["brewery", "Pasteur Street Brewing"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (1.3ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["name", "Jasmine IPA"], ["brewery", "Pasteur Street Brewing"], ["style", "IPA"], ["abv", "6.2"], ["description", "A unique Vietnamese IPA brewed with jasmine flowers, offering floral notes with citrusy hop character."], ["flavor_notes", "{\"hoppy\":8,\"floral\":9,\"citrus\":7,\"bitter\":6}"], ["image_url", "https://example.com/jasmine-ipa.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:40:36.577523"], ["updated_at", "2025-06-05 15:40:36.577523"]]
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mBeer Load (0.3ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 AND "beers"."brewery" = $2 LIMIT $3[0m  [["name", "Cyclo Imperial Stout"], ["brewery", "Pasteur Street Brewing"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.8ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["name", "Cyclo Imperial Stout"], ["brewery", "Pasteur Street Brewing"], ["style", "Imperial Stout"], ["abv", "8.5"], ["description", "Rich imperial stout with Vietnamese coffee and chocolate notes."], ["flavor_notes", "{\"roasted\":9,\"coffee\":8,\"chocolate\":7,\"sweet\":5}"], ["image_url", "https://example.com/cyclo-stout.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:40:36.583612"], ["updated_at", "2025-06-05 15:40:36.583612"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mBeer Load (0.2ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 AND "beers"."brewery" = $2 LIMIT $3[0m  [["name", "Pale Ale"], ["brewery", "Furbrew"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.9ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["name", "Pale Ale"], ["brewery", "Furbrew"], ["style", "Pale Ale"], ["abv", "5.0"], ["description", "Crisp and refreshing pale ale with tropical fruit notes."], ["flavor_notes", "{\"hoppy\":6,\"tropical\":7,\"citrus\":6,\"bitter\":5}"], ["image_url", "https://example.com/furbrew-pale.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:40:36.587324"], ["updated_at", "2025-06-05 15:40:36.587324"]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mBeer Load (0.5ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 AND "beers"."brewery" = $2 LIMIT $3[0m  [["name", "Dream Alone IPA"], ["brewery", "Heart of Darkness"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (1.0ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["name", "Dream Alone IPA"], ["brewery", "Heart of Darkness"], ["style", "IPA"], ["abv", "6.8"], ["description", "Bold IPA with intense hop character and tropical fruit flavors."], ["flavor_notes", "{\"hoppy\":9,\"tropical\":8,\"citrus\":7,\"bitter\":8}"], ["image_url", "https://example.com/dream-alone.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:40:36.591027"], ["updated_at", "2025-06-05 15:40:36.591027"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mBeer Load (0.2ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 AND "beers"."brewery" = $2 LIMIT $3[0m  [["name", "Kurtz's Insane IPA"], ["brewery", "Heart of Darkness"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.8ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["name", "Kurtz's Insane IPA"], ["brewery", "Heart of Darkness"], ["style", "IPA"], ["abv", "7.2"], ["description", "Insanely hoppy IPA with grapefruit and pine notes."], ["flavor_notes", "{\"hoppy\":10,\"grapefruit\":8,\"pine\":7,\"bitter\":9}"], ["image_url", "https://example.com/kurtz-insane.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:40:36.594495"], ["updated_at", "2025-06-05 15:40:36.594495"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mBeer Load (0.3ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 AND "beers"."brewery" = $2 LIMIT $3[0m  [["name", "Chimay Blue"], ["brewery", "Chimay Brewery"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.8ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["name", "Chimay Blue"], ["brewery", "Chimay Brewery"], ["style", "Belgian Tripel"], ["abv", "9.0"], ["description", "Classic Belgian Trappist ale with complex fruity and spicy notes."], ["flavor_notes", "{\"fruity\":8,\"spicy\":7,\"sweet\":6,\"complex\":9}"], ["image_url", "https://example.com/chimay-blue.jpg"], ["country", "Belgium"], ["created_at", "2025-06-05 15:40:36.597679"], ["updated_at", "2025-06-05 15:40:36.597679"]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mBeer Load (0.1ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 AND "beers"."brewery" = $2 LIMIT $3[0m  [["name", "Pliny the Elder"], ["brewery", "Russian River Brewing"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.8ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["name", "Pliny the Elder"], ["brewery", "Russian River Brewing"], ["style", "Double IPA"], ["abv", "8.0"], ["description", "Legendary double IPA with intense hop flavor and citrus notes."], ["flavor_notes", "{\"hoppy\":10,\"citrus\":9,\"bitter\":9,\"piney\":8}"], ["image_url", "https://example.com/pliny-elder.jpg"], ["country", "USA"], ["created_at", "2025-06-05 15:40:36.600882"], ["updated_at", "2025-06-05 15:40:36.600882"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mBeer Load (0.1ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 AND "beers"."brewery" = $2 LIMIT $3[0m  [["name", "Guinness Draught"], ["brewery", "Guinness"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (1.0ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["name", "Guinness Draught"], ["brewery", "Guinness"], ["style", "Irish Stout"], ["abv", "4.2"], ["description", "Iconic Irish stout with creamy texture and roasted barley flavors."], ["flavor_notes", "{\"roasted\":8,\"creamy\":9,\"coffee\":6,\"smooth\":8}"], ["image_url", "https://example.com/guinness.jpg"], ["country", "Ireland"], ["created_at", "2025-06-05 15:40:36.610429"], ["updated_at", "2025-06-05 15:40:36.610429"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mBeer Load (0.1ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 AND "beers"."brewery" = $2 LIMIT $3[0m  [["name", "Weihenstephaner Hefeweizen"], ["brewery", "Weihenstephaner"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.9ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["name", "Weihenstephaner Hefeweizen"], ["brewery", "Weihenstephaner"], ["style", "Hefeweizen"], ["abv", "5.4"], ["description", "Traditional German wheat beer with banana and clove notes."], ["flavor_notes", "{\"banana\":8,\"clove\":7,\"wheat\":9,\"smooth\":8}"], ["image_url", "https://example.com/weihenstephaner.jpg"], ["country", "Germany"], ["created_at", "2025-06-05 15:40:36.613809"], ["updated_at", "2025-06-05 15:40:36.613809"]]
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mBeer Load (0.1ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 AND "beers"."brewery" = $2 LIMIT $3[0m  [["name", "Orval"], ["brewery", "Orval Brewery"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.9ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING "id"[0m  [["name", "Orval"], ["brewery", "Orval Brewery"], ["style", "Belgian Pale Ale"], ["abv", "6.2"], ["description", "Unique Belgian ale with wild yeast character and citrus notes."], ["flavor_notes", "{\"funky\":8,\"citrus\":7,\"dry\":8,\"complex\":9}"], ["image_url", "https://example.com/orval.jpg"], ["country", "Belgium"], ["created_at", "2025-06-05 15:40:36.618292"], ["updated_at", "2025-06-05 15:40:36.618292"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mUser Load (1.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "test@brewquest.ai"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mUser Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "test@brewquest.ai"], ["LIMIT", 1]]
+  [1m[36mUser Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."username" = $1 LIMIT $2[0m  [["username", "beer_lover"], ["LIMIT", 1]]
+  [1m[36mUser Create (1.1ms)[0m  [1m[32mINSERT INTO "users" ("email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "username", "preferences", "location", "points", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["email", "test@brewquest.ai"], ["encrypted_password", "[FILTERED]"], ["reset_password_token", "[FILTERED]"], ["reset_password_sent_at", "[FILTERED]"], ["remember_created_at", nil], ["username", "beer_lover"], ["preferences", "{\"favorite_styles\":[\"IPA\",\"Stout\"],\"preferred_abv_range\":{\"min\":5.0,\"max\":8.0},\"flavor_preferences\":[\"hoppy\",\"citrus\",\"roasted\"]}"], ["location", "Hanoi, Vietnam"], ["points", 100], ["created_at", "2025-06-05 15:40:36.995347"], ["updated_at", "2025-06-05 15:40:36.995347"]]
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mBeer Load (0.1ms)[0m  [1m[34mSELECT "beers".* FROM "beers" LIMIT $1[0m  [["LIMIT", 5]]
+  [1m[36mRating Load (0.8ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 1], ["beer_id", 1], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 1], ["beer_id", 1], ["LIMIT", 1]]
+  [1m[36mRating Create (1.1ms)[0m  [1m[32mINSERT INTO "ratings" ("user_id", "beer_id", "rating", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 1], ["beer_id", 1], ["rating", 3], ["notes", "Great hoppy flavor!"], ["created_at", "2025-06-05 15:40:37.018286"], ["updated_at", "2025-06-05 15:40:37.018286"]]
+  [1m[36mUser Update All (0.4ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 50], ["id", 1]]
+  ↳ app/models/user.rb:43:in `add_points'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mRating Load (0.2ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 1], ["beer_id", 2], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 1], ["beer_id", 2], ["LIMIT", 1]]
+  [1m[36mRating Create (0.3ms)[0m  [1m[32mINSERT INTO "ratings" ("user_id", "beer_id", "rating", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 1], ["beer_id", 2], ["rating", 4], ["notes", "Smooth and balanced"], ["created_at", "2025-06-05 15:40:37.025136"], ["updated_at", "2025-06-05 15:40:37.025136"]]
+  [1m[36mUser Update All (0.1ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 50], ["id", 1]]
+  ↳ app/models/user.rb:43:in `add_points'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mRating Load (0.2ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 1], ["beer_id", 3], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 1], ["beer_id", 3], ["LIMIT", 1]]
+  [1m[36mRating Create (0.3ms)[0m  [1m[32mINSERT INTO "ratings" ("user_id", "beer_id", "rating", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 1], ["beer_id", 3], ["rating", 5], ["notes", "Amazing complexity"], ["created_at", "2025-06-05 15:40:37.029711"], ["updated_at", "2025-06-05 15:40:37.029711"]]
+  [1m[36mUser Update All (0.2ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 50], ["id", 1]]
+  ↳ app/models/user.rb:43:in `add_points'
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mRating Load (0.1ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 1], ["beer_id", 4], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 1], ["beer_id", 4], ["LIMIT", 1]]
+  [1m[36mRating Create (0.3ms)[0m  [1m[32mINSERT INTO "ratings" ("user_id", "beer_id", "rating", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 1], ["beer_id", 4], ["rating", 4], ["notes", "Perfect for Vietnamese weather"], ["created_at", "2025-06-05 15:40:37.034325"], ["updated_at", "2025-06-05 15:40:37.034325"]]
+  [1m[36mUser Update All (0.1ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 50], ["id", 1]]
+  ↳ app/models/user.rb:43:in `add_points'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mRating Load (0.2ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 1], ["beer_id", 5], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 1], ["beer_id", 5], ["LIMIT", 1]]
+  [1m[36mRating Create (0.3ms)[0m  [1m[32mINSERT INTO "ratings" ("user_id", "beer_id", "rating", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 1], ["beer_id", 5], ["rating", 5], ["notes", "Best IPA I've tried"], ["created_at", "2025-06-05 15:40:37.043455"], ["updated_at", "2025-06-05 15:40:37.043455"]]
+  [1m[36mUser Update All (0.1ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 50], ["id", 1]]
+  ↳ app/models/user.rb:43:in `add_points'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mBeer Count (1.8ms)[0m  [1m[34mSELECT COUNT(*) FROM "beers"[0m
+  [1m[36mUser Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "users"[0m
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings"[0m
+  [1m[36mUser Count (1.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "users"[0m
+Started GET "/api/v1/dashboard" for ::1 at 2025-06-05 22:44:38 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Api::V1::UsersController#dashboard as */*
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT $1[0m  [["LIMIT", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:40:in `test_current_user'
+  [1m[36mRating Count (1.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:22:in `dashboard'
+  [1m[36mRecommendation Count (1.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "recommendations" WHERE "recommendations"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:23:in `dashboard'
+  [1m[36mChatMessage Count (1.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "chat_messages" WHERE "chat_messages"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:24:in `dashboard'
+  [1m[36mCACHE Rating Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:69:in `calculate_badges'
+  [1m[36mCACHE ChatMessage Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "chat_messages" WHERE "chat_messages"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:75:in `calculate_badges'
+  [1m[36mRating Count (2.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" INNER JOIN "beers" ON "beers"."id" = "ratings"."beer_id" WHERE "ratings"."user_id" = $1 AND "beers"."style" = $2[0m  [["user_id", 1], ["style", "IPA"]]
+  ↳ app/controllers/api/v1/users_controller.rb:80:in `calculate_badges'
+  [1m[36mRating Load (0.7ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."user_id" = $1 ORDER BY "ratings"."created_at" DESC LIMIT $2[0m  [["user_id", 1], ["LIMIT", 5]]
+  ↳ app/controllers/api/v1/users_controller.rb:90:in `recent_activity'
+  [1m[36mBeer Load (0.6ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."id" IN ($1, $2, $3, $4, $5)[0m  [["id", 5], ["id", 4], ["id", 3], ["id", 2], ["id", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:90:in `recent_activity'
+  [1m[36mChatMessage Load (0.2ms)[0m  [1m[34mSELECT "chat_messages".* FROM "chat_messages" WHERE "chat_messages"."user_id" = $1 ORDER BY "chat_messages"."message_timestamp" DESC LIMIT $2[0m  [["user_id", 1], ["LIMIT", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:99:in `recent_activity'
+  [1m[36mRating Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 LIMIT $2[0m  [["user_id", 1], ["LIMIT", 1]]
+  ↳ app/models/user.rb:27:in `taste_profile'
+  [1m[36mRating Average (0.6ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/models/user.rb:31:in `taste_profile'
+  [1m[36mCACHE Rating Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/models/user.rb:32:in `taste_profile'
+  [1m[36mBeer Count (0.7ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "beers"."style" AS "beers_style" FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" WHERE "ratings"."user_id" = $1 GROUP BY "beers"."style"[0m  [["user_id", 1]]
+  ↳ app/models/user.rb:33:in `taste_profile'
+  [1m[36mBeer Minimum (0.4ms)[0m  [1m[34mSELECT MIN("beers"."abv") FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" INNER JOIN "ratings" "ratings_beers" ON "ratings_beers"."beer_id" = "beers"."id" WHERE "ratings"."user_id" = $1 AND "ratings"."rating" BETWEEN $2 AND $3[0m  [["user_id", 1], ["rating", 4], ["rating", 5]]
+  ↳ app/models/user.rb:35:in `taste_profile'
+  [1m[36mBeer Maximum (0.2ms)[0m  [1m[34mSELECT MAX("beers"."abv") FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" INNER JOIN "ratings" "ratings_beers" ON "ratings_beers"."beer_id" = "beers"."id" WHERE "ratings"."user_id" = $1 AND "ratings"."rating" BETWEEN $2 AND $3[0m  [["user_id", 1], ["rating", 4], ["rating", 5]]
+  ↳ app/models/user.rb:36:in `taste_profile'
+Completed 200 OK in 136ms (Views: 0.3ms | ActiveRecord: 37.3ms | Allocations: 47418)
+
+
+Started GET "/api/v1/dashboard" for ::1 at 2025-06-05 22:45:34 +0700
+Started GET "/api/v1/recommendations" for ::1 at 2025-06-05 22:45:34 +0700
+Processing by Api::V1::UsersController#dashboard as HTML
+  [1m[36mUser Load (3.1ms)[0m  [1m[34mSELECT "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT $1[0m  [["LIMIT", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:40:in `test_current_user'
+  [1m[36mRating Count (2.8ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:22:in `dashboard'
+  [1m[36mRecommendation Count (0.7ms)[0m  [1m[34mSELECT COUNT(*) FROM "recommendations" WHERE "recommendations"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:23:in `dashboard'
+  [1m[36mChatMessage Count (0.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "chat_messages" WHERE "chat_messages"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:24:in `dashboard'
+  [1m[36mCACHE Rating Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:69:in `calculate_badges'
+  [1m[36mCACHE ChatMessage Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "chat_messages" WHERE "chat_messages"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:75:in `calculate_badges'
+Processing by Api::V1::RecommendationsController#index as HTML
+  [1m[36mRating Count (2.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" INNER JOIN "beers" ON "beers"."id" = "ratings"."beer_id" WHERE "ratings"."user_id" = $1 AND "beers"."style" = $2[0m  [["user_id", 1], ["style", "IPA"]]
+  ↳ app/controllers/api/v1/users_controller.rb:80:in `calculate_badges'
+  [1m[36mRating Load (0.3ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."user_id" = $1 ORDER BY "ratings"."created_at" DESC LIMIT $2[0m  [["user_id", 1], ["LIMIT", 5]]
+  ↳ app/controllers/api/v1/users_controller.rb:90:in `recent_activity'
+  [1m[36mBeer Load (0.2ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."id" IN ($1, $2, $3, $4, $5)[0m  [["id", 5], ["id", 4], ["id", 3], ["id", 2], ["id", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:90:in `recent_activity'
+  [1m[36mChatMessage Load (0.1ms)[0m  [1m[34mSELECT "chat_messages".* FROM "chat_messages" WHERE "chat_messages"."user_id" = $1 ORDER BY "chat_messages"."message_timestamp" DESC LIMIT $2[0m  [["user_id", 1], ["LIMIT", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:99:in `recent_activity'
+  [1m[36mRating Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 LIMIT $2[0m  [["user_id", 1], ["LIMIT", 1]]
+  ↳ app/models/user.rb:27:in `taste_profile'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/models/user.rb:31:in `taste_profile'
+  [1m[36mCACHE Rating Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 1]]
+  ↳ app/models/user.rb:32:in `taste_profile'
+  [1m[36mBeer Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "beers"."style" AS "beers_style" FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" WHERE "ratings"."user_id" = $1 GROUP BY "beers"."style"[0m  [["user_id", 1]]
+  ↳ app/models/user.rb:33:in `taste_profile'
+  [1m[36mBeer Minimum (0.3ms)[0m  [1m[34mSELECT MIN("beers"."abv") FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" INNER JOIN "ratings" "ratings_beers" ON "ratings_beers"."beer_id" = "beers"."id" WHERE "ratings"."user_id" = $1 AND "ratings"."rating" BETWEEN $2 AND $3[0m  [["user_id", 1], ["rating", 4], ["rating", 5]]
+  ↳ app/models/user.rb:35:in `taste_profile'
+  [1m[36mBeer Maximum (0.5ms)[0m  [1m[34mSELECT MAX("beers"."abv") FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" INNER JOIN "ratings" "ratings_beers" ON "ratings_beers"."beer_id" = "beers"."id" WHERE "ratings"."user_id" = $1 AND "ratings"."rating" BETWEEN $2 AND $3[0m  [["user_id", 1], ["rating", 4], ["rating", 5]]
+  ↳ app/models/user.rb:36:in `taste_profile'
+Completed 200 OK in 27ms (Views: 0.2ms | ActiveRecord: 11.0ms | Allocations: 12408)
+
+
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT $1[0m  [["LIMIT", 1]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:46:in `test_current_user'
+  [1m[36mRecommendation Load (0.5ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."user_id" = $1 ORDER BY "recommendations"."generated_at" DESC LIMIT $2[0m  [["user_id", 1], ["LIMIT", 15]]
+  ↳ app/controllers/api/v1/recommendations_controller.rb:9:in `map'
+Completed 200 OK in 15ms (Views: 0.1ms | ActiveRecord: 6.6ms | Allocations: 10240)
+
+
+Started GET "/api/v1/beers?page=1&per_page=12" for ::1 at 2025-06-05 22:45:38 +0700
+Processing by Api::V1::BeersController#index as HTML
+  Parameters: {"page"=>"1", "per_page"=>"12"}
+  [1m[36mBeer Load (0.6ms)[0m  [1m[34mSELECT "beers".* FROM "beers" LIMIT $1 OFFSET $2[0m  [["LIMIT", 12], ["OFFSET", 0]]
+  ↳ app/controllers/api/v1/beers_controller.rb:23:in `map'
+  [1m[36mRating Average (0.7ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 1]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (7.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 1]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 2]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 2]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 3]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 3]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 4]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 4]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.2ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 5]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 5]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 6]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 6]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 7]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 7]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 8]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 8]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 9]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 9]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 10]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 10]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mBeer Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "beers"[0m
+  ↳ app/controllers/api/v1/beers_controller.rb:27:in `index'
+Completed 200 OK in 23ms (Views: 0.2ms | ActiveRecord: 10.5ms | Allocations: 11444)
+
+
+Started GET "/api/v1/beers?page=1&per_page=12" for ::1 at 2025-06-05 22:45:38 +0700
+Processing by Api::V1::BeersController#index as HTML
+  Parameters: {"page"=>"1", "per_page"=>"12"}
+  [1m[36mBeer Load (0.2ms)[0m  [1m[34mSELECT "beers".* FROM "beers" LIMIT $1 OFFSET $2[0m  [["LIMIT", 12], ["OFFSET", 0]]
+  ↳ app/controllers/api/v1/beers_controller.rb:23:in `map'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 1]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 1]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 2]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 2]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 3]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 3]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 4]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 4]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 5]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 5]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 6]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 6]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 7]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 7]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 8]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 8]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.7ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 9]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 9]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 10]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 10]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mBeer Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "beers"[0m
+  ↳ app/controllers/api/v1/beers_controller.rb:27:in `index'
+Completed 200 OK in 15ms (Views: 0.2ms | ActiveRecord: 3.2ms | Allocations: 11208)
+
+
+Started GET "/api/v1/beers" for ::1 at 2025-06-05 22:47:04 +0700
+Processing by Api::V1::BeersController#index as */*
+  [1m[36mBeer Load (0.3ms)[0m  [1m[34mSELECT "beers".* FROM "beers" LIMIT $1 OFFSET $2[0m  [["LIMIT", 20], ["OFFSET", 0]]
+  ↳ app/controllers/api/v1/beers_controller.rb:23:in `map'
+  [1m[36mRating Average (0.3ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 1]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 1]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.3ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 2]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 2]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 3]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 3]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 4]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 4]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 5]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 5]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 6]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 6]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 7]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 7]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 8]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 8]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 9]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 9]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mRating Average (0.1ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 10]]
+  ↳ app/models/beer.rb:21:in `average_rating'
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 10]]
+  ↳ app/controllers/api/v1/beers_controller.rb:54:in `beer_json'
+  [1m[36mBeer Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "beers"[0m
+  ↳ app/controllers/api/v1/beers_controller.rb:27:in `index'
+Completed 200 OK in 25ms (Views: 0.2ms | ActiveRecord: 3.6ms | Allocations: 11241)
+
+
+  [1m[35m (0.1ms)[0m  [1m[34mSELECT pg_try_advisory_lock(5073945470573576205)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.6ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+Migrating to AddFoodPairingToBeers (20250605155123)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[35m (2.4ms)[0m  [1m[35mALTER TABLE "beers" ADD "food_pairing" text[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250605155123') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_advisory_unlock(5073945470573576205)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mRating Load (1.2ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings"[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Destroy (3.5ms)[0m  [1m[31mDELETE FROM "ratings" WHERE "ratings"."id" = $1[0m  [["id", 1]]
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Destroy (6.7ms)[0m  [1m[31mDELETE FROM "ratings" WHERE "ratings"."id" = $1[0m  [["id", 2]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Destroy (0.7ms)[0m  [1m[31mDELETE FROM "ratings" WHERE "ratings"."id" = $1[0m  [["id", 3]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Destroy (0.8ms)[0m  [1m[31mDELETE FROM "ratings" WHERE "ratings"."id" = $1[0m  [["id", 4]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Destroy (0.8ms)[0m  [1m[31mDELETE FROM "ratings" WHERE "ratings"."id" = $1[0m  [["id", 5]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mRecommendation Load (1.5ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations"[0m
+  [1m[36mChatMessage Load (0.5ms)[0m  [1m[34mSELECT "chat_messages".* FROM "chat_messages"[0m
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.2ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 1]]
+  [1m[36mRecommendation Load (0.1ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."user_id" = $1[0m  [["user_id", 1]]
+  [1m[36mForumPost Load (1.1ms)[0m  [1m[34mSELECT "forum_posts".* FROM "forum_posts" WHERE "forum_posts"."user_id" = $1[0m  [["user_id", 1]]
+  [1m[36mChatMessage Load (0.1ms)[0m  [1m[34mSELECT "chat_messages".* FROM "chat_messages" WHERE "chat_messages"."user_id" = $1[0m  [["user_id", 1]]
+  [1m[36mUser Destroy (0.9ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = $1[0m  [["id", 1]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mBeer Load (0.7ms)[0m  [1m[34mSELECT "beers".* FROM "beers"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.3ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 1]]
+  [1m[36mRecommendation Load (0.2ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 1]]
+  [1m[36mBeer Destroy (0.6ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 1]]
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.2ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 2]]
+  [1m[36mRecommendation Load (0.2ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 2]]
+  [1m[36mBeer Destroy (0.6ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 2]]
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.2ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 3]]
+  [1m[36mRecommendation Load (0.2ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 3]]
+  [1m[36mBeer Destroy (0.6ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 3]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.2ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 4]]
+  [1m[36mRecommendation Load (0.2ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 4]]
+  [1m[36mBeer Destroy (0.5ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 4]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.1ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 5]]
+  [1m[36mRecommendation Load (0.1ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 5]]
+  [1m[36mBeer Destroy (0.4ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 5]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.5ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 6]]
+  [1m[36mRecommendation Load (0.2ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 6]]
+  [1m[36mBeer Destroy (0.6ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 6]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.1ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 7]]
+  [1m[36mRecommendation Load (0.1ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 7]]
+  [1m[36mBeer Destroy (0.1ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 7]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.1ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 8]]
+  [1m[36mRecommendation Load (0.1ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 8]]
+  [1m[36mBeer Destroy (0.2ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 8]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.1ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 9]]
+  [1m[36mRecommendation Load (0.1ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 9]]
+  [1m[36mBeer Destroy (0.2ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 9]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.1ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 10]]
+  [1m[36mRecommendation Load (0.1ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 10]]
+  [1m[36mBeer Destroy (0.2ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 10]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (1.7ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Jasmine IPA"], ["brewery", "Pasteur Street Brewing"], ["style", "IPA"], ["abv", "6.8"], ["description", "A unique Vietnamese IPA brewed with jasmine flowers, combining hoppy bitterness with floral elegance. Perfect with spicy Vietnamese dishes."], ["flavor_notes", "\"Floral jasmine, citrus hops, balanced bitterness\""], ["image_url", "jasmine_ipa.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:51:38.442836"], ["updated_at", "2025-06-05 15:51:38.442836"], ["food_pairing", "Bánh mì thịt nướng, bún bò Huế"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.8ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Coconut Porter"], ["brewery", "Pasteur Street Brewing"], ["style", "Porter"], ["abv", "5.8"], ["description", "Rich porter with toasted coconut, inspired by Vietnamese tropical flavors. A dessert beer that pairs beautifully with Vietnamese sweets."], ["flavor_notes", "\"Toasted coconut, chocolate, coffee\""], ["image_url", "coconut_porter.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:51:38.446605"], ["updated_at", "2025-06-05 15:51:38.446605"], ["food_pairing", "Chè ba màu, bánh flan"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.6ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Cyclo Imperial Stout"], ["brewery", "Pasteur Street Brewing"], ["style", "Imperial Stout"], ["abv", "8.5"], ["description", "Bold imperial stout aged with Vietnamese coffee beans. Named after Saigon's iconic cyclo (rickshaw)."], ["flavor_notes", "\"Vietnamese coffee, dark chocolate, roasted malt\""], ["image_url", "cyclo_stout.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:51:38.449049"], ["updated_at", "2025-06-05 15:51:38.449049"], ["food_pairing", "Bánh mì pâté, thịt nướng"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.9ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Dream Alone IPA"], ["brewery", "Heart of Darkness Brewery"], ["style", "IPA"], ["abv", "6.2"], ["description", "Flagship IPA with intense hop character and tropical fruit notes. A favorite among Saigon beer lovers."], ["flavor_notes", "\"Tropical fruits, pine, grapefruit\""], ["image_url", "dream_alone.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:51:38.451634"], ["updated_at", "2025-06-05 15:51:38.451634"], ["food_pairing", "Gỏi cuốn, bánh xèo"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.7ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Kurtz's Insane IPA"], ["brewery", "Heart of Darkness Brewery"], ["style", "IPA"], ["abv", "7.8"], ["description", "Double IPA with aggressive hop profile. Named after Colonel Kurtz from Apocalypse Now, filmed in Vietnam."], ["flavor_notes", "\"Intense hops, citrus, resinous\""], ["image_url", "kurtz_insane.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:51:38.454054"], ["updated_at", "2025-06-05 15:51:38.454054"], ["food_pairing", "Nem nướng, bún chả"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.7ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Pale Ale"], ["brewery", "Furbrew"], ["style", "Pale Ale"], ["abv", "5.0"], ["description", "Easy-drinking pale ale perfect for Hanoi's bustling beer culture. Light and refreshing for hot summer days."], ["flavor_notes", "\"Citrus hops, light malt, crisp finish\""], ["image_url", "furbrew_pale.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:51:38.456193"], ["updated_at", "2025-06-05 15:51:38.456193"], ["food_pairing", "Phở bò, bún chả Hà Nội"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (1.3ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Orval Trappist Ale"], ["brewery", "Orval Abbey"], ["style", "Belgian Tripel"], ["abv", "6.2"], ["description", "Classic Belgian Trappist ale with complex wild yeast character. Available at premium bars in Ho Chi Minh City."], ["flavor_notes", "\"Funky yeast, orange peel, spicy\""], ["image_url", "orval.jpg"], ["country", "Belgium"], ["created_at", "2025-06-05 15:51:38.458302"], ["updated_at", "2025-06-05 15:51:38.458302"], ["food_pairing", "Available at Chill Skybar, Saigon"]]
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.8ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Pilsner Urquell"], ["brewery", "Pilsner Urquell Brewery"], ["style", "Pilsner"], ["abv", "4.4"], ["description", "Original Czech pilsner, widely available in Vietnam. Clean and crisp, perfect for tropical climate."], ["flavor_notes", "\"Saaz hops, crisp, clean finish\""], ["image_url", "pilsner_urquell.jpg"], ["country", "Czech Republic"], ["created_at", "2025-06-05 15:51:38.461509"], ["updated_at", "2025-06-05 15:51:38.461509"], ["food_pairing", "Widely available in Vietnamese bars"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.7ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Guinness Draught"], ["brewery", "Guinness"], ["style", "Stout"], ["abv", "4.2"], ["description", "Iconic Irish stout, popular in Vietnam's expat community. Creamy texture and coffee notes."], ["flavor_notes", "\"Coffee, cream, roasted barley\""], ["image_url", "guinness.jpg"], ["country", "Ireland"], ["created_at", "2025-06-05 15:51:38.463730"], ["updated_at", "2025-06-05 15:51:38.463730"], ["food_pairing", "Available at Irish pubs in Vietnam"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.8ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "East West IPA"], ["brewery", "East West Brewing"], ["style", "IPA"], ["abv", "6.5"], ["description", "Vietnamese craft brewery collaboration bringing American IPA style to Vietnam with local ingredients."], ["flavor_notes", "\"Citrus hops, tropical fruits, medium bitterness\""], ["image_url", "east_west_ipa.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:51:38.465849"], ["updated_at", "2025-06-05 15:51:38.465849"], ["food_pairing", "Bánh mì ốp la, cơm tấm"]]
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (1.1ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Highland Lager"], ["brewery", "Highland Beverage"], ["style", "Lager"], ["abv", "4.8"], ["description", "Premium Vietnamese lager, lighter alternative to local craft beers. Refreshing in hot weather."], ["flavor_notes", "\"Clean, crisp, light malt\""], ["image_url", "highland_lager.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:51:38.474939"], ["updated_at", "2025-06-05 15:51:38.474939"], ["food_pairing", "Seafood, light Vietnamese dishes"]]
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (4.5ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mUser Exists? (7.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "test@brewquest.ai"], ["LIMIT", 1]]
+  [1m[36mUser Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."username" = $1 LIMIT $2[0m  [["username", "beerexplorer_vn"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "username", "preferences", "location", "points", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["email", "test@brewquest.ai"], ["encrypted_password", "[FILTERED]"], ["reset_password_token", "[FILTERED]"], ["reset_password_sent_at", "[FILTERED]"], ["remember_created_at", nil], ["username", "beerexplorer_vn"], ["preferences", "{\"favorite_styles\":[\"IPA\",\"Pale Ale\"],\"preferred_abv_range\":[5.0,7.0],\"flavor_preferences\":[\"hoppy\",\"citrusy\"],\"vietnamese_food_pairings\":true,\"language\":\"vi\"}"], ["location", "Ho Chi Minh City, Vietnam"], ["points", 350], ["created_at", "2025-06-05 15:51:38.814588"], ["updated_at", "2025-06-05 15:51:38.814588"]]
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mBeer Load (0.2ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 LIMIT $2[0m  [["name", "Jasmine IPA"], ["LIMIT", 1]]
+  [1m[36mBeer Load (0.1ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 LIMIT $2[0m  [["name", "Cyclo Imperial Stout"], ["LIMIT", 1]]
+  [1m[36mBeer Load (0.1ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 LIMIT $2[0m  [["name", "Pale Ale"], ["LIMIT", 1]]
+  [1m[36mBeer Load (0.1ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 LIMIT $2[0m  [["name", "Dream Alone IPA"], ["LIMIT", 1]]
+  [1m[36mBeer Load (0.1ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 LIMIT $2[0m  [["name", "Kurtz's Insane IPA"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 2], ["beer_id", 11], ["LIMIT", 1]]
+  [1m[36mRating Create (0.7ms)[0m  [1m[32mINSERT INTO "ratings" ("user_id", "beer_id", "rating", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 2], ["beer_id", 11], ["rating", 3], ["notes", "Hương hoa nhài thú vị, hơi đắng nhưng dễ uống"], ["created_at", "2025-06-05 15:51:38.828278"], ["updated_at", "2025-06-05 15:51:38.828278"]]
+  [1m[36mUser Update All (0.4ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 50], ["id", 2]]
+  ↳ app/models/user.rb:43:in `add_points'
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 2], ["beer_id", 13], ["LIMIT", 1]]
+  [1m[36mRating Create (0.3ms)[0m  [1m[32mINSERT INTO "ratings" ("user_id", "beer_id", "rating", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 2], ["beer_id", 13], ["rating", 4], ["notes", "Đậm đà, vị cà phê Việt Nam rất hay!"], ["created_at", "2025-06-05 15:51:38.834825"], ["updated_at", "2025-06-05 15:51:38.834825"]]
+  [1m[36mUser Update All (0.2ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 50], ["id", 2]]
+  ↳ app/models/user.rb:43:in `add_points'
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 2], ["beer_id", 16], ["LIMIT", 1]]
+  [1m[36mRating Create (0.3ms)[0m  [1m[32mINSERT INTO "ratings" ("user_id", "beer_id", "rating", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 2], ["beer_id", 16], ["rating", 5], ["notes", "Hoàn hảo với phở, nhẹ nhàng và sảng khoái"], ["created_at", "2025-06-05 15:51:38.839188"], ["updated_at", "2025-06-05 15:51:38.839188"]]
+  [1m[36mUser Update All (0.1ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 50], ["id", 2]]
+  ↳ app/models/user.rb:43:in `add_points'
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 2], ["beer_id", 14], ["LIMIT", 1]]
+  [1m[36mRating Create (0.8ms)[0m  [1m[32mINSERT INTO "ratings" ("user_id", "beer_id", "rating", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 2], ["beer_id", 14], ["rating", 4], ["notes", "IPA tuyệt vời, tốt nhất ở Sài Gòn"], ["created_at", "2025-06-05 15:51:38.843433"], ["updated_at", "2025-06-05 15:51:38.843433"]]
+  [1m[36mUser Update All (0.4ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 50], ["id", 2]]
+  ↳ app/models/user.rb:43:in `add_points'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 2], ["beer_id", 15], ["LIMIT", 1]]
+  [1m[36mRating Create (0.3ms)[0m  [1m[32mINSERT INTO "ratings" ("user_id", "beer_id", "rating", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 2], ["beer_id", 15], ["rating", 5], ["notes", "Cực kỳ đắng nhưng rất cân bằng, love it!"], ["created_at", "2025-06-05 15:51:38.848140"], ["updated_at", "2025-06-05 15:51:38.848140"]]
+  [1m[36mUser Update All (0.3ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 50], ["id", 2]]
+  ↳ app/models/user.rb:43:in `add_points'
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mRating Load (3.2ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings"[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Destroy (1.9ms)[0m  [1m[31mDELETE FROM "ratings" WHERE "ratings"."id" = $1[0m  [["id", 6]]
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Destroy (5.4ms)[0m  [1m[31mDELETE FROM "ratings" WHERE "ratings"."id" = $1[0m  [["id", 7]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Destroy (0.7ms)[0m  [1m[31mDELETE FROM "ratings" WHERE "ratings"."id" = $1[0m  [["id", 8]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Destroy (1.3ms)[0m  [1m[31mDELETE FROM "ratings" WHERE "ratings"."id" = $1[0m  [["id", 9]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Destroy (1.0ms)[0m  [1m[31mDELETE FROM "ratings" WHERE "ratings"."id" = $1[0m  [["id", 10]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mRecommendation Load (1.3ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations"[0m
+  [1m[36mChatMessage Load (0.6ms)[0m  [1m[34mSELECT "chat_messages".* FROM "chat_messages"[0m
+  [1m[36mUser Load (0.9ms)[0m  [1m[34mSELECT "users".* FROM "users"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.2ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 2]]
+  [1m[36mRecommendation Load (0.2ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."user_id" = $1[0m  [["user_id", 2]]
+  [1m[36mForumPost Load (0.9ms)[0m  [1m[34mSELECT "forum_posts".* FROM "forum_posts" WHERE "forum_posts"."user_id" = $1[0m  [["user_id", 2]]
+  [1m[36mChatMessage Load (0.1ms)[0m  [1m[34mSELECT "chat_messages".* FROM "chat_messages" WHERE "chat_messages"."user_id" = $1[0m  [["user_id", 2]]
+  [1m[36mUser Destroy (1.4ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."id" = $1[0m  [["id", 2]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mBeer Load (0.9ms)[0m  [1m[34mSELECT "beers".* FROM "beers"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.2ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 11]]
+  [1m[36mRecommendation Load (0.2ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 11]]
+  [1m[36mBeer Destroy (0.6ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 11]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.1ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 12]]
+  [1m[36mRecommendation Load (0.1ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 12]]
+  [1m[36mBeer Destroy (0.2ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 12]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.2ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 13]]
+  [1m[36mRecommendation Load (0.2ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 13]]
+  [1m[36mBeer Destroy (0.6ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 13]]
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.1ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 14]]
+  [1m[36mRecommendation Load (0.1ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 14]]
+  [1m[36mBeer Destroy (0.2ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 14]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.1ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 15]]
+  [1m[36mRecommendation Load (0.1ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 15]]
+  [1m[36mBeer Destroy (0.9ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 15]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.2ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 16]]
+  [1m[36mRecommendation Load (0.1ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 16]]
+  [1m[36mBeer Destroy (0.5ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 16]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.1ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 17]]
+  [1m[36mRecommendation Load (0.1ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 17]]
+  [1m[36mBeer Destroy (0.2ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 17]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.1ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 18]]
+  [1m[36mRecommendation Load (0.1ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 18]]
+  [1m[36mBeer Destroy (0.2ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 18]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.1ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 19]]
+  [1m[36mRecommendation Load (0.1ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 19]]
+  [1m[36mBeer Destroy (0.3ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 19]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.1ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 20]]
+  [1m[36mRecommendation Load (0.2ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 20]]
+  [1m[36mBeer Destroy (0.2ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 20]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Load (0.1ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."beer_id" = $1[0m  [["beer_id", 21]]
+  [1m[36mRecommendation Load (0.1ms)[0m  [1m[34mSELECT "recommendations".* FROM "recommendations" WHERE "recommendations"."beer_id" = $1[0m  [["beer_id", 21]]
+  [1m[36mBeer Destroy (0.2ms)[0m  [1m[31mDELETE FROM "beers" WHERE "beers"."id" = $1[0m  [["id", 21]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (1.0ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Jasmine IPA"], ["brewery", "Pasteur Street Brewing"], ["style", "IPA"], ["abv", "6.8"], ["description", "A unique Vietnamese IPA brewed with jasmine flowers, combining hoppy bitterness with floral elegance. Perfect with spicy Vietnamese dishes."], ["flavor_notes", "\"Floral jasmine, citrus hops, balanced bitterness\""], ["image_url", "jasmine_ipa.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:52:13.018026"], ["updated_at", "2025-06-05 15:52:13.018026"], ["food_pairing", "Bánh mì thịt nướng, bún bò Huế"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.7ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Coconut Porter"], ["brewery", "Pasteur Street Brewing"], ["style", "Porter"], ["abv", "5.8"], ["description", "Rich porter with toasted coconut, inspired by Vietnamese tropical flavors. A dessert beer that pairs beautifully with Vietnamese sweets."], ["flavor_notes", "\"Toasted coconut, chocolate, coffee\""], ["image_url", "coconut_porter.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:52:13.021520"], ["updated_at", "2025-06-05 15:52:13.021520"], ["food_pairing", "Chè ba màu, bánh flan"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.6ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Cyclo Imperial Stout"], ["brewery", "Pasteur Street Brewing"], ["style", "Imperial Stout"], ["abv", "8.5"], ["description", "Bold imperial stout aged with Vietnamese coffee beans. Named after Saigon's iconic cyclo (rickshaw)."], ["flavor_notes", "\"Vietnamese coffee, dark chocolate, roasted malt\""], ["image_url", "cyclo_stout.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:52:13.023455"], ["updated_at", "2025-06-05 15:52:13.023455"], ["food_pairing", "Bánh mì pâté, thịt nướng"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.7ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Dream Alone IPA"], ["brewery", "Heart of Darkness Brewery"], ["style", "IPA"], ["abv", "6.2"], ["description", "Flagship IPA with intense hop character and tropical fruit notes. A favorite among Saigon beer lovers."], ["flavor_notes", "\"Tropical fruits, pine, grapefruit\""], ["image_url", "dream_alone.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:52:13.025346"], ["updated_at", "2025-06-05 15:52:13.025346"], ["food_pairing", "Gỏi cuốn, bánh xèo"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.9ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Kurtz's Insane IPA"], ["brewery", "Heart of Darkness Brewery"], ["style", "IPA"], ["abv", "7.8"], ["description", "Double IPA with aggressive hop profile. Named after Colonel Kurtz from Apocalypse Now, filmed in Vietnam."], ["flavor_notes", "\"Intense hops, citrus, resinous\""], ["image_url", "kurtz_insane.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:52:13.027326"], ["updated_at", "2025-06-05 15:52:13.027326"], ["food_pairing", "Nem nướng, bún chả"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.6ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Pale Ale"], ["brewery", "Furbrew"], ["style", "Pale Ale"], ["abv", "5.0"], ["description", "Easy-drinking pale ale perfect for Hanoi's bustling beer culture. Light and refreshing for hot summer days."], ["flavor_notes", "\"Citrus hops, light malt, crisp finish\""], ["image_url", "furbrew_pale.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:52:13.029608"], ["updated_at", "2025-06-05 15:52:13.029608"], ["food_pairing", "Phở bò, bún chả Hà Nội"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (1.8ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Orval Trappist Ale"], ["brewery", "Orval Abbey"], ["style", "Belgian Tripel"], ["abv", "6.2"], ["description", "Classic Belgian Trappist ale with complex wild yeast character. Available at premium bars in Ho Chi Minh City."], ["flavor_notes", "\"Funky yeast, orange peel, spicy\""], ["image_url", "orval.jpg"], ["country", "Belgium"], ["created_at", "2025-06-05 15:52:13.031445"], ["updated_at", "2025-06-05 15:52:13.031445"], ["food_pairing", "Available at Chill Skybar, Saigon"]]
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (1.0ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Pilsner Urquell"], ["brewery", "Pilsner Urquell Brewery"], ["style", "Pilsner"], ["abv", "4.4"], ["description", "Original Czech pilsner, widely available in Vietnam. Clean and crisp, perfect for tropical climate."], ["flavor_notes", "\"Saaz hops, crisp, clean finish\""], ["image_url", "pilsner_urquell.jpg"], ["country", "Czech Republic"], ["created_at", "2025-06-05 15:52:13.035102"], ["updated_at", "2025-06-05 15:52:13.035102"], ["food_pairing", "Widely available in Vietnamese bars"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (1.1ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Guinness Draught"], ["brewery", "Guinness"], ["style", "Stout"], ["abv", "4.2"], ["description", "Iconic Irish stout, popular in Vietnam's expat community. Creamy texture and coffee notes."], ["flavor_notes", "\"Coffee, cream, roasted barley\""], ["image_url", "guinness.jpg"], ["country", "Ireland"], ["created_at", "2025-06-05 15:52:13.043304"], ["updated_at", "2025-06-05 15:52:13.043304"], ["food_pairing", "Available at Irish pubs in Vietnam"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (1.0ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "East West IPA"], ["brewery", "East West Brewing"], ["style", "IPA"], ["abv", "6.5"], ["description", "Vietnamese craft brewery collaboration bringing American IPA style to Vietnam with local ingredients."], ["flavor_notes", "\"Citrus hops, tropical fruits, medium bitterness\""], ["image_url", "east_west_ipa.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:52:13.046225"], ["updated_at", "2025-06-05 15:52:13.046225"], ["food_pairing", "Bánh mì ốp la, cơm tấm"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mBeer Create (0.9ms)[0m  [1m[32mINSERT INTO "beers" ("name", "brewery", "style", "abv", "description", "flavor_notes", "image_url", "country", "created_at", "updated_at", "food_pairing") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["name", "Highland Lager"], ["brewery", "Highland Beverage"], ["style", "Lager"], ["abv", "4.8"], ["description", "Premium Vietnamese lager, lighter alternative to local craft beers. Refreshing in hot weather."], ["flavor_notes", "\"Clean, crisp, light malt\""], ["image_url", "highland_lager.jpg"], ["country", "Vietnam"], ["created_at", "2025-06-05 15:52:13.048823"], ["updated_at", "2025-06-05 15:52:13.048823"], ["food_pairing", "Seafood, light Vietnamese dishes"]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mUser Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "test@brewquest.ai"], ["LIMIT", 1]]
+  [1m[36mUser Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."username" = $1 LIMIT $2[0m  [["username", "beerexplorer_vn"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("email", "encrypted_password", "reset_password_token", "reset_password_sent_at", "remember_created_at", "username", "preferences", "location", "points", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING "id"[0m  [["email", "test@brewquest.ai"], ["encrypted_password", "[FILTERED]"], ["reset_password_token", "[FILTERED]"], ["reset_password_sent_at", "[FILTERED]"], ["remember_created_at", nil], ["username", "beerexplorer_vn"], ["preferences", "{\"favorite_styles\":[\"IPA\",\"Pale Ale\"],\"preferred_abv_range\":[5.0,7.0],\"flavor_preferences\":[\"hoppy\",\"citrusy\"],\"vietnamese_food_pairings\":true,\"language\":\"vi\"}"], ["location", "Ho Chi Minh City, Vietnam"], ["points", 350], ["created_at", "2025-06-05 15:52:13.428288"], ["updated_at", "2025-06-05 15:52:13.428288"]]
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mBeer Load (0.2ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 LIMIT $2[0m  [["name", "Jasmine IPA"], ["LIMIT", 1]]
+  [1m[36mBeer Load (0.2ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 LIMIT $2[0m  [["name", "Cyclo Imperial Stout"], ["LIMIT", 1]]
+  [1m[36mBeer Load (0.1ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 LIMIT $2[0m  [["name", "Pale Ale"], ["LIMIT", 1]]
+  [1m[36mBeer Load (0.1ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 LIMIT $2[0m  [["name", "Dream Alone IPA"], ["LIMIT", 1]]
+  [1m[36mBeer Load (0.1ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."name" = $1 LIMIT $2[0m  [["name", "Kurtz's Insane IPA"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 3], ["beer_id", 22], ["LIMIT", 1]]
+  [1m[36mRating Create (0.5ms)[0m  [1m[32mINSERT INTO "ratings" ("user_id", "beer_id", "rating", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 3], ["beer_id", 22], ["rating", 3], ["notes", "Hương hoa nhài thú vị, hơi đắng nhưng dễ uống"], ["created_at", "2025-06-05 15:52:13.440397"], ["updated_at", "2025-06-05 15:52:13.440397"]]
+  [1m[36mUser Update All (0.2ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 50], ["id", 3]]
+  ↳ app/models/user.rb:43:in `add_points'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 3], ["beer_id", 24], ["LIMIT", 1]]
+  [1m[36mRating Create (0.2ms)[0m  [1m[32mINSERT INTO "ratings" ("user_id", "beer_id", "rating", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 3], ["beer_id", 24], ["rating", 4], ["notes", "Đậm đà, vị cà phê Việt Nam rất hay!"], ["created_at", "2025-06-05 15:52:13.444893"], ["updated_at", "2025-06-05 15:52:13.444893"]]
+  [1m[36mUser Update All (0.2ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 50], ["id", 3]]
+  ↳ app/models/user.rb:43:in `add_points'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 3], ["beer_id", 27], ["LIMIT", 1]]
+  [1m[36mRating Create (0.2ms)[0m  [1m[32mINSERT INTO "ratings" ("user_id", "beer_id", "rating", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 3], ["beer_id", 27], ["rating", 5], ["notes", "Hoàn hảo với phở, nhẹ nhàng và sảng khoái"], ["created_at", "2025-06-05 15:52:13.448604"], ["updated_at", "2025-06-05 15:52:13.448604"]]
+  [1m[36mUser Update All (0.1ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 50], ["id", 3]]
+  ↳ app/models/user.rb:43:in `add_points'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 3], ["beer_id", 25], ["LIMIT", 1]]
+  [1m[36mRating Create (0.2ms)[0m  [1m[32mINSERT INTO "ratings" ("user_id", "beer_id", "rating", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 3], ["beer_id", 25], ["rating", 4], ["notes", "IPA tuyệt vời, tốt nhất ở Sài Gòn"], ["created_at", "2025-06-05 15:52:13.452706"], ["updated_at", "2025-06-05 15:52:13.452706"]]
+  [1m[36mUser Update All (0.1ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 50], ["id", 3]]
+  ↳ app/models/user.rb:43:in `add_points'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mRating Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 AND "ratings"."beer_id" = $2 LIMIT $3[0m  [["user_id", 3], ["beer_id", 26], ["LIMIT", 1]]
+  [1m[36mRating Create (0.2ms)[0m  [1m[32mINSERT INTO "ratings" ("user_id", "beer_id", "rating", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 3], ["beer_id", 26], ["rating", 5], ["notes", "Cực kỳ đắng nhưng rất cân bằng, love it!"], ["created_at", "2025-06-05 15:52:13.456124"], ["updated_at", "2025-06-05 15:52:13.456124"]]
+  [1m[36mUser Update All (0.1ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 50], ["id", 3]]
+  ↳ app/models/user.rb:43:in `add_points'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mChatMessage Create (2.2ms)[0m  [1m[32mINSERT INTO "chat_messages" ("user_id", "content", "ai_response", "message_timestamp", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 3], ["content", "Forum post: Pasteur Street vs Heart of Darkness - Cuộc chiến IPA Sài Gòn - Ai cũng biết hai nhà máy bia craft hàng đầu Sài Gòn là Pasteur Street và Heart of Darkness. Theo các bạn, IPA nào ngon hơn? Jasmine IPA vs Dream Alone IPA?"], ["ai_response", "Cảm ơn bạn đã chia sẻ! Đây là góc nhìn rất thú vị về cảnh bia craft Việt Nam."], ["message_timestamp", "2025-06-05 15:52:13.457971"], ["created_at", "2025-06-05 15:52:13.460942"], ["updated_at", "2025-06-05 15:52:13.460942"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mChatMessage Create (0.8ms)[0m  [1m[32mINSERT INTO "chat_messages" ("user_id", "content", "ai_response", "message_timestamp", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 3], ["content", "Forum post: Bia gì uống với phở cho ngon? - Mới tìm hiểu về food pairing. Các bác cho em hỏi loại bia nào uống với phở bò cho hợp? Em thấy Furbrew Pale Ale ổn, không át vị nước dùng."], ["ai_response", "Cảm ơn bạn đã chia sẻ! Đây là góc nhìn rất thú vị về cảnh bia craft Việt Nam."], ["message_timestamp", "2025-06-05 15:52:13.464464"], ["created_at", "2025-06-05 15:52:13.464582"], ["updated_at", "2025-06-05 15:52:13.464582"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mChatMessage Create (0.7ms)[0m  [1m[32mINSERT INTO "chat_messages" ("user_id", "content", "ai_response", "message_timestamp", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 3], ["content", "Forum post: Review Coconut Porter - Pasteur Street - Vừa thử Coconut Porter của Pasteur Street. Vị dừa nướng rất thơm, không quá ngọt. Uống với chè ba màu cực kỳ hợp! 8.5/10 điểm."], ["ai_response", "Cảm ơn bạn đã chia sẻ! Đây là góc nhìn rất thú vị về cảnh bia craft Việt Nam."], ["message_timestamp", "2025-06-05 15:52:13.466519"], ["created_at", "2025-06-05 15:52:13.466753"], ["updated_at", "2025-06-05 15:52:13.466753"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mBeer Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "beers"[0m
+  [1m[36mUser Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "users"[0m
+  [1m[36mRating Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings"[0m
+  [1m[36mBeer Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "beers" WHERE "beers"."country" = $1[0m  [["country", "Vietnam"]]
+  [1m[36mBeer Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "beers" WHERE "beers"."country" != $1[0m  [["country", "Vietnam"]]
+  [1m[36mBeer Load (0.1ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."country" = $1[0m  [["country", "Vietnam"]]
+  [1m[36mRating Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 3]]
+Started GET "/api/v1/dashboard" for ::1 at 2025-06-05 22:52:18 +0700
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Api::V1::UsersController#dashboard as */*
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT $1[0m  [["LIMIT", 1]]
+  ↳ app/controllers/api/v1/users_controller.rb:40:in `test_current_user'
+  [1m[36mRating Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:22:in `dashboard'
+  [1m[36mRecommendation Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "recommendations" WHERE "recommendations"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:23:in `dashboard'
+  [1m[36mChatMessage Count (1.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "chat_messages" WHERE "chat_messages"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:24:in `dashboard'
+  [1m[36mCACHE Rating Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:69:in `calculate_badges'
+  [1m[36mCACHE ChatMessage Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "chat_messages" WHERE "chat_messages"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:75:in `calculate_badges'
+  [1m[36mRating Count (0.8ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" INNER JOIN "beers" ON "beers"."id" = "ratings"."beer_id" WHERE "ratings"."user_id" = $1 AND "beers"."style" = $2[0m  [["user_id", 3], ["style", "IPA"]]
+  ↳ app/controllers/api/v1/users_controller.rb:80:in `calculate_badges'
+  [1m[36mRating Load (0.1ms)[0m  [1m[34mSELECT "ratings".* FROM "ratings" WHERE "ratings"."user_id" = $1 ORDER BY "ratings"."created_at" DESC LIMIT $2[0m  [["user_id", 3], ["LIMIT", 5]]
+  ↳ app/controllers/api/v1/users_controller.rb:90:in `recent_activity'
+  [1m[36mBeer Load (0.2ms)[0m  [1m[34mSELECT "beers".* FROM "beers" WHERE "beers"."id" IN ($1, $2, $3, $4, $5)[0m  [["id", 26], ["id", 25], ["id", 27], ["id", 24], ["id", 22]]
+  ↳ app/controllers/api/v1/users_controller.rb:90:in `recent_activity'
+  [1m[36mChatMessage Load (0.2ms)[0m  [1m[34mSELECT "chat_messages".* FROM "chat_messages" WHERE "chat_messages"."user_id" = $1 ORDER BY "chat_messages"."message_timestamp" DESC LIMIT $2[0m  [["user_id", 3], ["LIMIT", 3]]
+  ↳ app/controllers/api/v1/users_controller.rb:99:in `recent_activity'
+  [1m[36mRating Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "ratings" WHERE "ratings"."user_id" = $1 LIMIT $2[0m  [["user_id", 3], ["LIMIT", 1]]
+  ↳ app/models/user.rb:27:in `taste_profile'
+  [1m[36mRating Average (0.2ms)[0m  [1m[34mSELECT AVG("ratings"."rating") FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/models/user.rb:31:in `taste_profile'
+  [1m[36mCACHE Rating Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "ratings" WHERE "ratings"."user_id" = $1[0m  [["user_id", 3]]
+  ↳ app/models/user.rb:32:in `taste_profile'
+  [1m[36mBeer Count (0.6ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "beers"."style" AS "beers_style" FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" WHERE "ratings"."user_id" = $1 GROUP BY "beers"."style"[0m  [["user_id", 3]]
+  ↳ app/models/user.rb:33:in `taste_profile'
+  [1m[36mBeer Minimum (0.7ms)[0m  [1m[34mSELECT MIN("beers"."abv") FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" INNER JOIN "ratings" "ratings_beers" ON "ratings_beers"."beer_id" = "beers"."id" WHERE "ratings"."user_id" = $1 AND "ratings"."rating" BETWEEN $2 AND $3[0m  [["user_id", 3], ["rating", 4], ["rating", 5]]
+  ↳ app/models/user.rb:35:in `taste_profile'
+  [1m[36mBeer Maximum (0.4ms)[0m  [1m[34mSELECT MAX("beers"."abv") FROM "beers" INNER JOIN "ratings" ON "beers"."id" = "ratings"."beer_id" INNER JOIN "ratings" "ratings_beers" ON "ratings_beers"."beer_id" = "beers"."id" WHERE "ratings"."user_id" = $1 AND "ratings"."rating" BETWEEN $2 AND $3[0m  [["user_id", 3], ["rating", 4], ["rating", 5]]
+  ↳ app/models/user.rb:36:in `taste_profile'
+Completed 200 OK in 59ms (Views: 0.2ms | ActiveRecord: 28.8ms | Allocations: 33357)
+
+
+Started POST "/api/v1/chat_messages" for ::1 at 2025-06-05 22:52:24 +0700
+Processing by Api::V1::ChatMessagesController#create as */*
+  Parameters: {"message"=>"Tôi muốn biết về bia craft Việt Nam", "chat_message"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" ORDER BY "users"."id" ASC LIMIT $1[0m  [["LIMIT", 1]]
+  ↳ app/controllers/api/v1/chat_messages_controller.rb:43:in `test_current_user'
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/api/v1/chat_messages_controller.rb:23:in `create'
+  [1m[36mChatMessage Create (1.4ms)[0m  [1m[32mINSERT INTO "chat_messages" ("user_id", "content", "ai_response", "message_timestamp", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6) RETURNING "id"[0m  [["user_id", 3], ["content", "Tôi muốn biết về bia craft Việt Nam"], ["ai_response", "That's an interesting question about beer! I'd love to help you learn more. You can ask me about beer styles, Vietnamese craft breweries, brewing processes, food pairings, or anything else beer-related. What specifically interests you about beer?"], ["message_timestamp", "2025-06-05 15:52:24.244459"], ["created_at", "2025-06-05 15:52:24.245318"], ["updated_at", "2025-06-05 15:52:24.245318"]]
+  ↳ app/controllers/api/v1/chat_messages_controller.rb:23:in `create'
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/api/v1/chat_messages_controller.rb:23:in `create'
+  [1m[36mUser Update All (0.5ms)[0m  [1m[33mUPDATE "users" SET "points" = COALESCE("points", 0) + $1 WHERE "users"."id" = $2[0m  [["points", 10], ["id", 3]]
+  ↳ app/models/user.rb:43:in `add_points'
+Completed 200 OK in 8ms (Views: 0.2ms | ActiveRecord: 2.8ms | Allocations: 3857)
+
+
